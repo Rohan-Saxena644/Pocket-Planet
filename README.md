@@ -4,6 +4,14 @@
 
 Pocket Planet is a small ecosystem puzzle for Reddit. The same miniature island opens for everyone each UTC day. Connect the spring, grow a woodland, or bring wildlife back before your moves run out. **Practice** opens a collection of 15 islands, beginning with the Rain and Plant tutorial, **The Forgotten Spring**.
 
+## Preview
+
+| Opening cover                                                                                     | Restored island                                                                                            |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| ![Pocket Planet opening cover with an illustrated floating island](docs/images/local-opening.png) | ![Willow Run restored in the 2D field map with its completion postcard](docs/images/local-restoration.png) |
+
+Screenshots from a local browser. The playable Reddit post and app listing are pending verification.
+
 ## How to play
 
 1. Choose a tool available on the island, select a patch, and read the preview before committing.
@@ -56,6 +64,10 @@ The CLI prints the playtest subreddit URL. To use an existing authorized test su
 4. Check sharing, touch selection, reduced motion, mute and both 3D detail settings on desktop and a physical mobile device. Check the automatic Field map fallback with WebGL disabled.
 
 Use upload and playtest through the competition. [Official Reddit playtest instructions](https://developers.reddit.com/docs/guides/tools/playtest) · [Devvit CLI](https://developers.reddit.com/docs/guides/tools/devvit_cli)
+
+## Release
+
+The [release checklist](docs/RELEASE.md) covers the pinned Devvit installation, independent-account access check, and required judging links. The [Devpost draft](docs/DEVPOST.md) and [silent demo workflow](demo/recording-guide.md) are in this repository. The configured source remote is [Pocket Planet on GitHub](https://github.com/Rohan-Saxena644/Pocket-Planet).
 
 ## Source and license
 

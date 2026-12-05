@@ -1,8 +1,8 @@
 # Pocket Planet
 
-Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts. A handcrafted floating island is the game board. Players restore it with a small move budget, then later phases will let them share verified islands in a community archipelago.
+Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts. A handcrafted floating island is the game board. Players restore it with a small move budget, and can then share verified islands in a community archipelago.
 
-- Complete only the phase the user explicitly authorized. Phases 1–4 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing. Phase 5 requires explicit authorization.
+- Complete only the phase the user explicitly authorized. Phases 1–5 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing.
 - Prioritize understandable, enjoyable play, visual identity, daily variety, real Reddit-native interactions and then engineering complexity.
 - Keep the engine pure TypeScript and deterministic. Three.js, React, browser time and animation never decide action legality, ecology or winning. Use bounded integer state and a versioned ruleset. Validate each released puzzle with a reproducible witness outside production responses.
 - Daily identity comes from server UTC. Preserve the published calendar and ruleset mappings. Replay bounded action sequences on the server and compute all competitive results there. Use trusted Reddit identity. Make submissions and contributions idempotent.
