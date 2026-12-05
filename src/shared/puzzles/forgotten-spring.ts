@@ -1,5 +1,4 @@
-import { RULESET } from '../engine/rules.ts';
-import type { Puzzle, Terrain, Tile } from '../engine/rules.ts';
+import type { TutorialPuzzle, Terrain, Tile } from '../engine/rules.ts';
 
 const map = ['.FFG.', 'WWDDG', 'WMDDG', 'GMRDG', '.RGG.'];
 const terrain: Record<string, { terrain: Terrain; moisture: number }> = {
@@ -11,10 +10,10 @@ const terrain: Record<string, { terrain: Terrain; moisture: number }> = {
   R: { terrain: 'rock', moisture: 0 },
 };
 
-export const forgottenSpring: Puzzle = {
+export const forgottenSpring: TutorialPuzzle = {
   id: 'forgotten-spring',
   title: 'The Forgotten Spring',
-  ruleset: RULESET,
+  ruleset: 1,
   moves: 5,
   seedbeds: ['1,2', '1,3'],
   woodlandTarget: 4,
