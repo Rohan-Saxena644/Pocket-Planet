@@ -1,0 +1,48 @@
+import { requestExpandedMode } from '@devvit/web/client';
+import { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { forgottenSpring } from '../shared/puzzles/forgotten-spring.ts';
+import { start } from '../shared/engine/rules.ts';
+import { Icon, Wordmark } from './icons.tsx';
+import MapBoard from './scene/MapBoard.tsx';
+import './styles.css';
+
+function Splash() {
+  const [error, setError] = useState(false);
+  return (
+    <main className="splash">
+      <Wordmark />
+      <div className="splash-art" aria-hidden="true" inert>
+        <MapBoard
+          game={start(forgottenSpring)}
+          onSelect={() => {}}
+          selected={undefined}
+          suggested={undefined}
+          preview={[]}
+          effect={undefined}
+          reducedMotion
+        />
+      </div>
+      <h1>{forgottenSpring.title}</h1>
+      <p>Restore a tiny world, one decision at a time.</p>
+      <button
+        className="apply"
+        type="button"
+        onClick={(event) => {
+          try {
+            void Promise.resolve(
+              requestExpandedMode(event.nativeEvent, 'game'),
+            ).catch(() => setError(true));
+          } catch {
+            setError(true);
+          }
+        }}
+      >
+        Open the island <Icon name="arrow" size={19} />
+      </button>
+      {error && <p role="status">The island could not be opened. Try again.</p>}
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(<Splash />);
