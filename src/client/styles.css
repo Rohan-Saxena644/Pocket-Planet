@@ -85,7 +85,9 @@ svg {
 .game-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
-  gap: clamp(18px, 3.3vw, 44px);
+  grid-template-areas: 'heading .' 'board goals' 'board journal';
+  grid-template-rows: auto auto 1fr;
+  gap: 8px clamp(18px, 3.3vw, 44px);
   align-items: start;
   padding-top: clamp(21px, 4vw, 42px);
 }
@@ -275,7 +277,7 @@ h1 {
   justify-content: space-between;
   gap: 10px;
 }
-.journal h2 {
+.journal-top h2 {
   font-size: 1.66rem;
   letter-spacing: -0.05em;
   margin: 0;
@@ -1043,12 +1045,6 @@ h1 {
   width: 100%;
   height: auto;
 }
-.postcard-sky {
-  fill: var(--sky-paper, #dfe9dc);
-}
-.postcard-sun {
-  fill: var(--sun-paper, #f5e5b7);
-}
 .loading-postcard,
 .splash-postcard {
   width: min(84vw, 370px);
@@ -1134,8 +1130,48 @@ h1 {
   }
 }
 
-@media (min-width: 791px) {
-  .journal {
-    margin-top: clamp(46px, 6.3vw, 78px);
+.game-layout > .island-heading {
+  grid-area: heading;
+  margin-bottom: 5px;
+}
+.game-layout > .world-column {
+  grid-area: board;
+  min-width: 0;
+}
+.island-goals {
+  grid-area: goals;
+  min-width: 0;
+}
+.game-layout > .journal {
+  grid-area: journal;
+  padding-top: 0;
+}
+.placement-invalid {
+  color: #783d2b;
+  font-weight: 650;
+}
+.game-layout .field-guide {
+  margin-top: 8px;
+}
+.community-count {
+  color: var(--green);
+  font-size: 0.86rem;
+  margin: 8px 0 14px;
+}
+
+@media (max-width: 790px) {
+  .game-layout {
+    grid-template-areas: 'heading' 'goals' 'board' 'journal';
+    grid-template-rows: auto;
+    gap: 8px;
+  }
+  .island-goals .journal-top h2 {
+    font-size: 1.2rem;
+  }
+  .island-goals .goals {
+    margin-bottom: 0;
+  }
+  .island-goals .goals li {
+    min-height: 28px;
   }
 }

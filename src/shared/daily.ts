@@ -70,6 +70,7 @@ export interface IslandPage<T> {
 
 export interface ArchipelagoPage extends IslandPage<PublishedIsland> {
   week: string;
+  contributionCount: number;
   hasEarlier: boolean;
   hasLater: boolean;
 }

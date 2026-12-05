@@ -21,6 +21,7 @@ export interface Store {
   get(key: string): Promise<string | null | undefined>;
   mGet(keys: string[]): Promise<(string | null | undefined)[]>;
   hGetAll(key: string): Promise<Record<string, string> | null | undefined>;
+  zCard(key: string): Promise<number>;
   zRange(
     key: string,
     start: number,

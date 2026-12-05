@@ -19,6 +19,10 @@ export class MemoryStore implements Store {
     return { ...this.hashes.get(key) };
   }
 
+  async zCard(key: string) {
+    return this.sorted.get(key)?.size ?? 0;
+  }
+
   async zRange(
     key: string,
     from: number,

@@ -32,6 +32,21 @@ function GameEntry() {
   const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState(false);
 
+  const [mode, setMode] = useState<Mode>('daily');
+  const [practiceRuns, setPracticeRuns] = useState<Record<string, Game>>({});
+  const [practiceId, setPracticeId] = useState(puzzleCatalog[0].id);
+  const [practiceEpoch, setPracticeEpoch] = useState(0);
+
+  function openTutorial() {
+    setPracticeRuns((runs) => ({
+      ...runs,
+      [forgottenSpring.id]: start(forgottenSpring),
+    }));
+    setPracticeId(forgottenSpring.id);
+    setPracticeEpoch((count) => count + 1);
+    setMode('practice');
+  }
+
   useEffect(() => {
     if (local) return;
     const controller = new AbortController();
@@ -72,6 +87,14 @@ function GameEntry() {
         initial={entry.data}
         onReload={reload}
         refreshFailed={error}
+        mode={mode}
+        setMode={setMode}
+        practiceId={practiceId}
+        setPracticeId={setPracticeId}
+        practiceEpoch={practiceEpoch}
+        practiceRuns={practiceRuns}
+        setPracticeRuns={setPracticeRuns}
+        openTutorial={openTutorial}
       />
     );
   return (
@@ -105,30 +128,34 @@ function GameSession({
   initial,
   onReload,
   refreshFailed,
+  mode,
+  setMode,
+  practiceId,
+  setPracticeId,
+  practiceEpoch,
+  practiceRuns,
+  setPracticeRuns,
+  openTutorial,
 }: {
   initial: DailyInit;
   onReload: () => void;
   refreshFailed: boolean;
+  mode: Mode;
+  setMode: (mode: Mode) => void;
+  practiceId: string;
+  setPracticeId: (id: string) => void;
+  practiceEpoch: number;
+  practiceRuns: Record<string, Game>;
+  setPracticeRuns: (
+    update: (runs: Record<string, Game>) => Record<string, Game>,
+  ) => void;
+  openTutorial: () => void;
 }) {
-  const [mode, setMode] = useState<Mode>('daily');
   const [compareToday, setCompareToday] = useState(false);
-  const [practiceRuns, setPracticeRuns] = useState<Record<string, Game>>({});
-  const [practiceId, setPracticeId] = useState(puzzleCatalog[0].id);
-  const [practiceEpoch, setPracticeEpoch] = useState(0);
   const presentation = usePresentation();
   const [loginError, setLoginError] = useState(false);
   const daily = useDailyRun(initial);
   const { challenge } = initial;
-
-  function openTutorial() {
-    setPracticeRuns((runs) => ({
-      ...runs,
-      [forgottenSpring.id]: start(forgottenSpring),
-    }));
-    setPracticeId(forgottenSpring.id);
-    setPracticeEpoch((count) => count + 1);
-    setMode('practice');
-  }
 
   const navigation = (
     <nav className="app-nav" aria-label="Island navigation">

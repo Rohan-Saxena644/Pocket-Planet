@@ -185,6 +185,16 @@ export function IslandArchive({
             </button>
           </div>
         )}
+        {calendar && calendar.contributionCount > 0 && (
+          <p className="community-count">
+            This subreddit restored and shared{' '}
+            <strong>
+              {calendar.contributionCount}{' '}
+              {calendar.contributionCount === 1 ? 'island' : 'islands'}
+            </strong>{' '}
+            {todayOnly ? 'today' : 'in this collection'}.
+          </p>
+        )}
         {!online ? (
           <EmptyState message="Play inside a Reddit post to browse saved islands." />
         ) : !enabled ? (
@@ -217,6 +227,13 @@ export function IslandArchive({
               Try again
             </button>
           </div>
+        ) : page && page.islands.length === 0 && offset > 0 ? (
+          <button
+            type="button"
+            onClick={() => pageTo(Math.max(0, offset - PAGE_SIZE))}
+          >
+            Previous page
+          </button>
         ) : page && page.islands.length === 0 ? (
           <EmptyState
             message={

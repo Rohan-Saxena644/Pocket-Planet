@@ -119,12 +119,11 @@ export async function archipelago(
       'Choose a week from the archipelago calendar.',
     );
   }
-  const index = await store.zRange(
-    todayOnly ? dayKey(currentDay) : weekKey(week),
-    offset,
-    offset + PAGE_SIZE,
-    latestFirst,
-  );
+  const indexKey = todayOnly ? dayKey(currentDay) : weekKey(week);
+  const [index, contributionCount] = await Promise.all([
+    store.zRange(indexKey, offset, offset + PAGE_SIZE, latestFirst),
+    store.zCard(indexKey),
+  ]);
   const selected = index.slice(0, PAGE_SIZE);
   const records = selected.length
     ? await store.mGet(selected.map(({ member }) => islandKey(member)))
@@ -143,6 +142,7 @@ export async function archipelago(
   );
   return {
     week,
+    contributionCount,
     hasEarlier: week > firstWeek,
     hasLater: week < currentWeek,
     next: index.length > PAGE_SIZE ? offset + PAGE_SIZE : null,

@@ -18,6 +18,32 @@ const crowns: Record<Season, readonly [string, string]> = {
   mist: ['#4d7969', '#789684'],
 };
 
+const skies: Record<Season, readonly [string, string]> = {
+  spring: ['#dfe9dc', '#f5e5b7'],
+  golden: ['#ede8ce', '#f7d99a'],
+  mist: ['#dce9e7', '#f3eed5'],
+};
+
+export function downloadPostcard(original: SVGSVGElement, title: string) {
+  const postcard = original.cloneNode(true) as SVGSVGElement;
+  postcard.removeAttribute('aria-hidden');
+  postcard.setAttribute('role', 'img');
+  const label = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+  label.textContent = `Pocket Planet — ${title}`;
+  postcard.prepend(label);
+  const file = new Blob([new XMLSerializer().serializeToString(postcard)], {
+    type: 'image/svg+xml;charset=utf-8',
+  });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'pocket-planet-postcard.svg';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function hasTile(cells: string, x: number, z: number): boolean {
   return x < 5 && z < 5 && cells[z * 5 + x] !== '.';
 }
@@ -158,7 +184,7 @@ export function Postcard({
       viewBox="0 0 304 205"
       aria-hidden="true"
     >
-      <rect width="304" height="205" rx="10" className="postcard-sky" />
+      <rect width="304" height="205" rx="10" fill={skies[season][0]} />
       <rect
         x="7"
         y="7"
@@ -169,7 +195,7 @@ export function Postcard({
         stroke="#fffbeb"
         opacity=".7"
       />
-      <circle className="postcard-sun" cx="235" cy="48" r="27" />
+      <circle fill={skies[season][1]} cx="235" cy="48" r="27" />
       <path
         d="M12 146c54-17 95-15 150-4s104 10 130-3M12 152c43-9 72-10 112-5m116 3c20 0 39-4 52-8"
         fill="none"

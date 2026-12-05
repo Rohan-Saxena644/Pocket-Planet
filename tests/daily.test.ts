@@ -292,6 +292,7 @@ describe('community archipelago', () => {
     expect((await playerDay(store, alice, FIRST_DAY)).shared).toBe(true);
     const page = await archipelago(store, alice, undefined, 0, firstTime);
     expect(page.islands).toHaveLength(1);
+    expect(page.contributionCount).toBe(1);
     expect(page.islands[0]).toMatchObject({ id: ids[0], canReplay: true });
     expect(JSON.stringify(page)).not.toContain(alice);
     expect(page.islands[0].preview).toHaveLength(25);
@@ -358,6 +359,8 @@ describe('community archipelago', () => {
       firstTime + 20,
     );
     expect(page.islands).toHaveLength(6);
+    expect(page.contributionCount).toBe(8);
+    expect(remaining.contributionCount).toBe(8);
     expect(remaining.islands).toHaveLength(2);
     expect(remaining.next).toBeNull();
     expect(

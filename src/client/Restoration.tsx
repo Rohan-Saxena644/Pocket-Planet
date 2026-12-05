@@ -17,7 +17,7 @@ import type { IslandProps } from './scene/types.ts';
 
 import type { Presentation } from './presentation.tsx';
 import { Settings } from './presentation.tsx';
-import { Postcard } from './scene/Postcard.tsx';
+import { downloadPostcard, Postcard } from './scene/Postcard.tsx';
 import { islandSeason } from './scene/appearance.ts';
 import { postcardCells } from '../shared/postcard.ts';
 
@@ -125,6 +125,7 @@ export function Restoration({
   );
   const [autoplay, setAutoplay] = useState(false);
   const effectId = useRef(0);
+  const print = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const replaying = replayStep !== undefined;
   const steps = useMemo(
@@ -287,33 +288,11 @@ export function Restoration({
       {navigation}
       {practicePicker}
       <div className="game-layout">
-        <div className="world-column">
-          <div className="island-heading">
-            <p className="kicker">{label}</p>
-            <h1>{puzzle.title}</h1>
-          </div>
-          <IslandViewport
-            game={shown}
-            onSelect={
-              !replaying && game.status === 'playing' ? select : undefined
-            }
-            selected={
-              replayAction
-                ? replayAction.tileId
-                : game.status === 'playing'
-                  ? selected
-                  : undefined
-            }
-            suggested={suggested}
-            marked={marked}
-            preview={preview?.ok ? preview.changed : []}
-            effect={replaying ? replayEffect : effect}
-            lowDetail={presentation.lowDetail}
-            reducedMotion={reducedMotion}
-          />
+        <div className="island-heading">
+          <p className="kicker">{label}</p>
+          <h1>{puzzle.title}</h1>
         </div>
-
-        <aside className="journal" aria-label="Restoration notes">
+        <section className="island-goals" aria-label="Restoration goals">
           <div className="journal-top">
             <h2>{replaying ? 'Island replay' : 'Restoration'}</h2>
             <span
@@ -336,7 +315,29 @@ export function Restoration({
               <GoalRow key={goal.id} goal={goal} />
             ))}
           </ul>
-
+        </section>
+        <div className="world-column">
+          <IslandViewport
+            game={shown}
+            onSelect={
+              !replaying && game.status === 'playing' ? select : undefined
+            }
+            selected={
+              replayAction
+                ? replayAction.tileId
+                : game.status === 'playing'
+                  ? selected
+                  : undefined
+            }
+            suggested={suggested}
+            marked={marked}
+            preview={preview?.ok ? preview.changed : []}
+            effect={replaying ? replayEffect : effect}
+            lowDetail={presentation.lowDetail}
+            reducedMotion={reducedMotion}
+          />
+        </div>
+        <aside className="journal" aria-label="Restoration notes">
           {replaying ? (
             <div className="replay-controls">
               <p role="status">
@@ -380,12 +381,6 @@ export function Restoration({
             </div>
           ) : (
             <>
-              {guide && game.status === 'playing' && (
-                <div className="field-guide" id="field-guide">
-                  <Icon name="help" size={20} />
-                  <p>{guideText}</p>
-                </div>
-              )}
               {game.status === 'won' ? (
                 <div className="result restored-result" role="status">
                   <Icon
@@ -401,6 +396,7 @@ export function Restoration({
                   <h3>{game.grade}</h3>
                   <figure
                     className="restored-print"
+                    ref={print}
                     aria-label="Postcard of the restored island"
                   >
                     <Postcard
@@ -427,6 +423,16 @@ export function Restoration({
                     onClick={openReplay}
                   >
                     Watch replay <Icon name="arrow" size={17} />
+                  </button>
+                  <button
+                    className="compare-button"
+                    type="button"
+                    onClick={() => {
+                      const svg = print.current?.querySelector('svg');
+                      if (svg) downloadPostcard(svg, puzzle.title);
+                    }}
+                  >
+                    Download postcard
                   </button>
                 </div>
               ) : game.status === 'spent' ? (
@@ -473,7 +479,7 @@ export function Restoration({
                       {tile ? tileLabel(tile, shown) : tools[tool].detail}
                     </div>
                     <div
-                      className="preview-copy"
+                      className={`preview-copy${preview && !preview.ok ? ' placement-invalid' : ''}`}
                       id="placement-preview"
                       aria-live="polite"
                     >
@@ -513,6 +519,12 @@ export function Restoration({
                     </span>
                   </button>
                 </>
+              )}
+              {guide && game.status === 'playing' && (
+                <div className="field-guide" id="field-guide">
+                  <Icon name="help" size={20} />
+                  <p>{guideText}</p>
+                </div>
               )}
               {!sealed && (
                 <div className="journal-actions">

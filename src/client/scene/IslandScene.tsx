@@ -692,9 +692,24 @@ function Channel({
   );
 }
 
-function Butterfly() {
+function Butterfly({ arriving = false }: { arriving?: boolean }) {
+  const body = useRef<Group>(null);
+  const elapsed = useRef(0);
+  useFrame((state, delta) => {
+    if (!arriving || !body.current || elapsed.current >= 0.86) return;
+    elapsed.current = Math.min(0.86, elapsed.current + Math.min(delta, 0.05));
+    const progress = elapsed.current / 0.86;
+    body.current.position.y = 0.42 + Math.sin(progress * Math.PI) * 0.17;
+    for (const [index, wing] of body.current.children.slice(1).entries()) {
+      const side = index ? 1 : -1;
+      wing.rotation.z =
+        side *
+        (0.5 + Math.sin(progress * Math.PI * 10) * 0.62 * (1 - progress));
+    }
+    if (progress < 1) state.invalidate();
+  });
   return (
-    <group position={[-0.1, 0.42, 0.1]} rotation={[0, 0.42, 0]}>
+    <group ref={body} position={[-0.1, 0.42, 0.1]} rotation={[0, 0.42, 0]}>
       <mesh
         geometry={canopy}
         material={paint.eye}
@@ -909,9 +924,10 @@ export default function IslandScene({
           .filter(({ id }) => butterflies.includes(id))
           .map((tile) => (
             <group key={tile.id} position={[tile.x - 2, 0, tile.z - 2]}>
-              {animated?.events.includes('pollinators-arrived') ? (
-                <Growth>
-                  <Butterfly />
+              {animated?.events.includes('pollinators-arrived') &&
+              animated.changed.includes(tile.id) ? (
+                <Growth key={animated.id}>
+                  <Butterfly arriving />
                 </Growth>
               ) : (
                 <Butterfly />
