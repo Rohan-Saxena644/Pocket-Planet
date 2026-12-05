@@ -11,3 +11,5 @@ Pocket Planet uses the official Devvit React starter's Vite plugin, Hono server,
 - Local preview uses Willow Run and practice. The installed app supplies Reddit identity, Redis, login and the native share sheet. Headless tests replace the platform adapter with an in-memory store.
 
 The app retains signed-in play histories against Devvit identities for resume, streaks and collections. Contributor identity is absent from public cards and replay responses. The result share sheet is user-initiated and has copyable text as a fallback.
+
+Presentation settings stay local to the browser. Sound starts muted and only creates a Web Audio graph after an opted-in action. The 3D renderer batches cliff faces into one vertex-colored mesh, renders on demand, and pauses when the page is hidden. Low detail uses DPR 1, disables multisample antialiasing, and reduces vegetation and effects. The illustrated postcard projects game state without creating a WebGL canvas.

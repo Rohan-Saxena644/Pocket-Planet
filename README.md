@@ -9,7 +9,8 @@ Pocket Planet is a small ecosystem puzzle for Reddit. The same miniature island 
 1. Choose a tool available on the island, select a patch, and read the preview before committing.
 2. Use **Rain** to moisten a patch and its edge neighbors, **Plant** to extend the woodland, **River** to reconnect marked dry channels, and **Meadow** to sow wildflowers on moist soil.
 3. Finish the objectives before the move budget runs out. Experiment with **Undo** and **Restart**. After restoring an island, you can replay your own moves.
-4. Use **Field map** for keyboard play or a lightweight 2D view. The game falls back to the map if 3D fails and honors reduced motion.
+4. Use **Field map** for a lightweight 2D view. Use the arrow keys to move between patches and Enter to select. The game switches to the map if WebGL fails.
+5. Open **Game settings** to replay the tutorial, enable sound, or switch 3D detail. Motion follows your device preference. Sound starts muted.
 
 Water flows through edge-connected channels and keeps the neighboring soil moist. Butterflies visit blooming meadows that touch a healthy forest or another blooming meadow. A rabbit appears when four healthy woodland tiles connect.
 
@@ -52,10 +53,10 @@ The CLI prints the playtest subreddit URL. To use an existing authorized test su
 1. Open the same post in two signed-in Reddit sessions and confirm both display the same UTC island.
 2. Commit a move, reopen the game, and check progress. Solve the island and confirm the verified result, streak, and personal collection entry.
 3. Add the island to the archipelago. In the other session, check that the replay is locked, then solve the same daily island and inspect the contributor’s replay.
-4. Check sharing, 3D selection, the Field map, and the app layout on desktop and a physical mobile device.
+4. Check sharing, touch selection, reduced motion, mute and both 3D detail settings on desktop and a physical mobile device. Check the automatic Field map fallback with WebGL disabled.
 
 Use upload and playtest through the competition. [Official Reddit playtest instructions](https://developers.reddit.com/docs/guides/tools/playtest) · [Devvit CLI](https://developers.reddit.com/docs/guides/tools/devvit_cli)
 
 ## Source and license
 
-TypeScript, React, Three.js, React Three Fiber, Vite, Hono and Reddit Devvit Web. Island geometry and interface icons are original. Pocket Planet code is MIT licensed. The adapted Devvit starter setup is covered by the notice in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+TypeScript, React, Three.js, React Three Fiber, Vite, Hono and Reddit Devvit Web. Island geometry, interface icons, illustrated postcards and synthesized sound cues are original. Pocket Planet code is MIT licensed. The adapted Devvit starter setup is covered by the notice in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).

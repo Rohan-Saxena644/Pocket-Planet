@@ -1,26 +1,27 @@
 # Project status
 
-**Phase 3 implemented and verified locally.** Live Reddit integration, production build and 3D verification remain blocked by dependency installation.
+**Phase 4 polish implemented.** The locally testable game works in Firefox’s 2D view. The full build, live Reddit playtest and actual 3D and mobile performance verification are still open.
 
 ## Implemented
 
-- Server UTC rotation through 15 validated puzzles, with a persistent moderator-created Interactive Post and separate guest/practice play.
-- Signed-in progress resume, server-replayed submissions, a first-win result, tied rankings, consecutive-day streaks and a personal collection.
-- Anonymous opt-in archipelago contributions, weekly pagination, a comparison view for today, and spoiler-gated previews and replays. Spoiler-free result text accompanies the Reddit share-sheet integration.
-- Test and production paths share the deterministic TypeScript engine. The request handlers use only trusted Devvit context for identity.
+- Original opening art, seasonal treatments and generated island postcards for completed runs and unlocked community contributions.
+- Engine-driven rain, water ripples, growth, flowering and wildlife feedback. The map and completion reveal honor the system reduced-motion setting.
+- Restartable interactive tutorial, more direct first-move cues, keyboard navigation on the 2D board, and settings for low-detail 3D and optional sound.
+- Original Web Audio cues for tools, milestones and restoration. Audio starts muted, changes only after interaction, and releases its resources when the page is hidden or muted.
+- The existing UTC rotation, score verification, progress, streaks, collection and community replay rules are unchanged.
 
 ## Verified on December 5, 2026
 
-- Lint, formatting and scoped TypeScript passed with locally available tooling. The puzzle validator replayed 15 successful solutions.
-- 42 Vitest tests passed, including 240 seeded simulation cases, UTC rollover, server-side validation, competing revisions, tie ranks, concurrent retries, contribution deduplication, weekly pagination and replay access. Storage behavior was exercised with an in-memory transactional adapter.
-- An isolated 2D Firefox harness passed at 390px and 1160px. Two simulated accounts exercised resume, verified results, consent, the share-text fallback, personal collection and the same-day replay gate. The test used the actual game and service code with local substitutes for Devvit, Redis and the 3D route.
-- npm registry lookup returned `ENOTFOUND`. The CLI was unavailable and the production build stopped at the missing Devvit Vite plugin. Full installed-SDK type checks, lockfile generation, native login/share, live Redis, Reddit post hosting, 3D and physical mobile tests remain pending.
-- The workspace’s `.git` directory was read-only. The Phase 3 commits and published earlier history are recoverable from `pocket-planet-phase-3.bundle`.
+- All 42 tests passed, including the concurrent daily/community tests and 240 seeded simulation cases. All 15 published puzzle witnesses solved within budget. Lint, formatting and scoped TypeScript passed with cached tooling.
+- Headless Firefox’s 2D harness exercised the tutorial, keyboard navigation, detail setting, win postcard, daily progress, sharing and community replay at 390px and 1160px. A second 390px run verified the system reduced-motion setting. The browser’s offline audio renderer produced a nonzero rain cue without clipping. The harness uses an in-memory store and excludes WebGL and the Devvit SDK.
+- A host-side sample of 3,000 puzzle replays took 46 ms. The mesh layout combines 80 individual cliff meshes per current island into a single cliff mesh, a structural count from the authored footprints. Physical-device frame rates and WebGL draw timings remain unmeasured.
+- npm installation failed with registry `ENOTFOUND`. The Devvit CLI was unavailable and the build was blocked by missing Devvit/Hono/Three.js dependencies. The lockfile, full SDK type check, live Redis, native share, 3D and touch testing are pending.
+- The workspace’s `.git` directory was read-only. Phase 4 commits and the prior history are in `pocket-planet-phase-4.bundle`.
 
 ## Close the verification gaps
 
-Run `npm install` from a network-enabled terminal and retain the resulting lockfile. Follow the [README](../README.md) for the full engineering checks, browser login and private Reddit playtest. Verify the two-account flow, WebGL and touch on a physical device, and record the actual app version and links.
+Run `npm install` from a network-enabled terminal and retain the resulting lockfile. Run the checks in the [README](../README.md), then start the private Reddit playtest. Test both 3D detail settings and physical-device input and playback. Record the app version, links and measured frame times from the actual webview.
 
 ## Next phase
 
-Phase 4 awaits explicit authorization. It focuses on art, motion, optional audio, onboarding and mobile performance measurements.
+Phase 5 awaits explicit authorization. It covers deployment verification, submission materials and a silent demo from actual gameplay.
