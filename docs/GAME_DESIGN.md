@@ -17,8 +17,12 @@ Resolution order is tool effect, water connectivity and irrigation, woodland/blo
 
 ## Island collection
 
-The fixed featured puzzle, **Willow Run**, introduces River and Meadow. **Practice** includes 15 curated islands across channel routing, woodland corridors, pollinator pairs, rain efficiency and mixed habitat objectives. Each board has two or three goals and a stored witness that meets its budget. Switching modes or practice islands preserves the separate runs while the app is open.
+**Willow Run** opens the daily rotation and introduces River and Meadow. **Practice** includes 15 curated islands across channel routing, woodland corridors, pollinator pairs, rain efficiency and mixed habitat objectives. Each board has two or three goals and a stored witness that meets its budget. Switching modes or practice islands preserves separate runs while the app is open. Signed-in daily runs are also saved in Devvit Redis.
 
 **The Forgotten Spring** preserves ruleset 1. It gives five moves to water two adjacent wildflower beds and build four connected trees using Rain and Plant. Its freshwater is decorative for this tutorial. Rain C2, Rain B3, Plant B3, Plant C3 is a verified four-move solution.
 
-Server UTC rotation and competitive results begin in Phase 3.
+## Daily and community
+
+Server UTC selects the island every day from a frozen 15-day rotation. A signed-in player’s first verified win becomes their daily result. Ranking uses moves among successful players, with equal moves sharing a place. Consecutive verified UTC days grow a streak. Guests can play during the open session, and practice has its own separate history.
+
+Players can share once per verified day. The archipelago groups those contributions by Monday-start UTC weeks and shows a spoiler-free silhouette until the viewer earns a verified win on the same date. Players can compare today’s solutions directly from a win. Personal islands are reconstructed from verified histories. An explicit confirmation precedes revealing a shared action sequence.

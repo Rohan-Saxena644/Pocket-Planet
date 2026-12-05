@@ -2,10 +2,10 @@
 
 Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts. A handcrafted floating island is the game board. Players restore it with a small move budget, then later phases will let them share verified islands in a community archipelago.
 
-- Complete only the phase the user explicitly authorized. Phases 1 and 2 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing. Phase 3 requires explicit authorization.
+- Complete only the phase the user explicitly authorized. Phases 1–3 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing. Phase 4 requires explicit authorization.
 - Prioritize understandable, enjoyable play, visual identity, daily variety, real Reddit-native interactions and then engineering complexity.
 - Keep the engine pure TypeScript and deterministic. Three.js, React, browser time and animation never decide action legality, ecology or winning. Use bounded integer state and a versioned ruleset. Validate each released puzzle with a reproducible witness outside production responses.
-- Later daily identity comes from server UTC. Replay bounded action sequences on the server and compute all competitive results there. Use trusted Reddit identity. Make submissions and contributions idempotent.
+- Daily identity comes from server UTC. Preserve the published calendar and ruleset mappings. Replay bounded action sequences on the server and compute all competitive results there. Use trusted Reddit identity. Make submissions and contributions idempotent.
 - Preserve Devvit Web build and playtest conventions. Consult current official documentation and installed SDK types before changing platform code. Use React 19 with Fiber 9. Keep the renderer lightweight and preserve the keyboard-accessible 2D board.
 - Use original procedural art, mobile-friendly hit areas, reduced-motion support and clear action previews. Use the same rules across renderers.
 - Avoid external infrastructure, paid services, system installs and unrelated changes. Ask only for account, permission, service or unavoidable manual testing blockers. Never request credentials in chat.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import {
   apply,
   availableTools,
@@ -79,18 +80,28 @@ function useReducedMotion() {
 
 interface Props {
   game: Game;
-  practice: boolean;
-  practicePicker?: React.ReactNode;
+  label: string;
+  navigation: ReactNode;
+  locked?: boolean;
+  sealed?: boolean;
+  notice?: ReactNode;
+  completion?: ReactNode;
+  initialReplay?: boolean;
+  practicePicker?: ReactNode;
   onChange: (game: Game) => void;
-  onTogglePractice: () => void;
 }
 
 export function Restoration({
   game,
-  practice,
+  label,
+  navigation,
+  locked,
+  sealed,
+  notice,
+  completion,
+  initialReplay,
   practicePicker,
   onChange,
-  onTogglePractice,
 }: Props) {
   const puzzle = game.puzzle;
   const options = availableTools(puzzle);
@@ -99,7 +110,9 @@ export function Restoration({
   const [effect, setEffect] = useState<IslandProps['effect']>();
   const [feedback, setFeedback] = useState('');
   const [guide, setGuide] = useState(true);
-  const [replayStep, setReplayStep] = useState<number>();
+  const [replayStep, setReplayStep] = useState<number | undefined>(
+    initialReplay ? 0 : undefined,
+  );
   const [autoplay, setAutoplay] = useState(false);
   const effectId = useRef(0);
   const reducedMotion = useReducedMotion();
@@ -153,7 +166,7 @@ export function Restoration({
       : undefined;
 
   function commit() {
-    if (!tile || !preview?.ok) return;
+    if (locked || !tile || !preview?.ok) return;
     onChange(preview.state);
     setEffect({ id: ++effectId.current, tileId: tile.id, tool });
     setFeedback(preview.message);
@@ -169,6 +182,7 @@ export function Restoration({
   }
 
   function rewind(reset: boolean) {
+    if (locked || sealed) return;
     onChange(reset ? start(puzzle) : undo(game));
     setEffect(undefined);
     setFeedback(
@@ -211,13 +225,6 @@ export function Restoration({
       <header className="game-header">
         <Wordmark />
         <div className="game-switches">
-          <button
-            className="guide-button"
-            type="button"
-            onClick={onTogglePractice}
-          >
-            {practice ? 'Featured island' : 'Practice'}
-          </button>
           {!replaying && game.status === 'playing' && (
             <button
               className="guide-button"
@@ -234,13 +241,12 @@ export function Restoration({
         </div>
       </header>
 
+      {navigation}
       {practicePicker}
       <div className="game-layout">
         <div className="world-column">
           <div className="island-heading">
-            <p className="kicker">
-              {practice ? 'Practice island' : 'Featured island'}
-            </p>
+            <p className="kicker">{label}</p>
             <h1>{puzzle.title}</h1>
           </div>
           <IslandViewport
@@ -433,7 +439,7 @@ export function Restoration({
                   <button
                     className="apply"
                     type="button"
-                    disabled={!preview?.ok}
+                    disabled={locked || !preview?.ok}
                     onClick={commit}
                   >
                     <span>{tools[tool].commit}</span>
@@ -446,22 +452,26 @@ export function Restoration({
                   </button>
                 </>
               )}
-              <div className="journal-actions">
-                <button
-                  type="button"
-                  disabled={!game.history.length}
-                  onClick={() => rewind(false)}
-                >
-                  <Icon name="undo" size={17} /> Undo
-                </button>
-                <button
-                  type="button"
-                  disabled={!game.history.length}
-                  onClick={() => rewind(true)}
-                >
-                  <Icon name="restart" size={17} /> Restart
-                </button>
-              </div>
+              {!sealed && (
+                <div className="journal-actions">
+                  <button
+                    type="button"
+                    disabled={locked || !game.history.length}
+                    onClick={() => rewind(false)}
+                  >
+                    <Icon name="undo" size={17} /> Undo
+                  </button>
+                  <button
+                    type="button"
+                    disabled={locked || !game.history.length}
+                    onClick={() => rewind(true)}
+                  >
+                    <Icon name="restart" size={17} /> Restart
+                  </button>
+                </div>
+              )}
+              {completion}
+              {notice}
               <p className="feedback" aria-live="polite">
                 {feedback}
               </p>

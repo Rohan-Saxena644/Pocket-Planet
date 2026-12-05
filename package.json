@@ -12,7 +12,7 @@
     "dev:local": "vite --mode local-game",
     "login": "devvit login",
     "build": "vite build",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.client.json",
     "lint": "eslint .",
     "test": "vitest run",
     "format": "prettier --write .",

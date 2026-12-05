@@ -8,3 +8,5 @@ Pocket Planet is a floating botanical diorama on a cream field-journal page. Kee
 - The 2D field map uses the same palette and icon silhouettes, with visible focus and named terrain. All models and UI icons are procedural or authored in this repository. No external imagery, font requests or audio are required.
 
 Ruleset 2 uses thin warm cut lines for dry channels, continuous teal water and pale glints for connected rivers, and shallow oval bowls for basins. Gold markers identify unfulfilled patch objectives. Butterflies have amber wings and appear above blooming habitat. The map uses distinct channel and basin symbols alongside color.
+
+The Community Archipelago uses a quiet survey-board layout with small material-colored postcards. Locked cards show a generic island silhouette. Render the detailed world only when a player opens an island and use the same 3D and map views as daily play.

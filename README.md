@@ -2,7 +2,7 @@
 
 **A little world. A little time. A million possibilities.**
 
-Pocket Planet is a small ecosystem puzzle for Reddit. In the featured island, **Willow Run**, you have four moves to reconnect a basin to its spring and create a butterfly habitat. **Practice** opens a collection of 15 islands, beginning with the Rain and Plant tutorial, **The Forgotten Spring**.
+Pocket Planet is a small ecosystem puzzle for Reddit. The same miniature island opens for everyone each UTC day. Connect the spring, grow a woodland, or bring wildlife back before your moves run out. **Practice** opens a collection of 15 islands, beginning with the Rain and Plant tutorial, **The Forgotten Spring**.
 
 ## How to play
 
@@ -13,7 +13,11 @@ Pocket Planet is a small ecosystem puzzle for Reddit. In the featured island, **
 
 Water flows through edge-connected channels and keeps the neighboring soil moist. Butterflies visit blooming meadows that touch a healthy forest or another blooming meadow. A rabbit appears when four healthy woodland tiles connect.
 
-The featured island is fixed in this release. Practice and featured progress are held separately during the open session.
+## Daily and community
+
+The 15-island schedule rolls over at midnight UTC. Signed-in Reddit players can resume the current puzzle, build a streak, and revisit verified restorations in **My islands**. Daily place is based on moves used among successful players. Equal move counts share a place, and your first verified win locks the result for that day.
+
+After a daily win, choose **Add to archipelago** to share your restored island anonymously with the subreddit. Browse the weekly collection or choose **Compare today’s solutions**. A miniature and replay unlock once you have a verified win on that date, and opening the replay requires an explicit spoiler confirmation. **Share result** opens Reddit’s share sheet and provides copyable text with no placements. Guest play and practice stay in the current session.
 
 ## Local development
 
@@ -29,7 +33,7 @@ npm run validate:puzzles
 npm run build
 ```
 
-The first successful installation generates the dependency lockfile. The validator replays a stored solution for every island. Unit tests cover replay, ecology, restoration grades and randomized action sequences. See [project status](docs/PROJECT_STATUS.md) for the checks actually run and current limitations.
+The first successful installation generates the lockfile. The local game opens Willow Run and the practice library. The validator replays every island’s stored solution. Tests cover the simulation, UTC rollover, validation, concurrent submissions and contribution permissions against an in-memory store. See [project status](docs/PROJECT_STATUS.md) for the checks actually run and current limitations.
 
 ## Reddit playtest
 
@@ -43,7 +47,14 @@ npx devvit upload
 npm run dev
 ```
 
-The CLI prints the playtest subreddit URL. To use an existing authorized test subreddit with fewer than 200 subscribers that you moderate, run `npm run dev -- SUBREDDIT`. In the test subreddit, open the moderator menu and select **Create a Pocket Planet playtest post**. Open the post and choose **Open the island**. Check 3D loading, tap selection, the River/Meadow sequence, and the Field map on desktop and a physical mobile device. Use upload and playtest through the competition. [Official Reddit playtest instructions](https://developers.reddit.com/docs/guides/tools/playtest) · [Devvit CLI](https://developers.reddit.com/docs/guides/tools/devvit_cli)
+The CLI prints the playtest subreddit URL. To use an existing authorized test subreddit with fewer than 200 subscribers that you moderate, run `npm run dev -- SUBREDDIT`. In the test subreddit, open the moderator menu and select **Create a Pocket Planet playtest post**. Open the post and choose **Open the island**. Verify the full path in the test subreddit.
+
+1. Open the same post in two signed-in Reddit sessions and confirm both display the same UTC island.
+2. Commit a move, reopen the game, and check progress. Solve the island and confirm the verified result, streak, and personal collection entry.
+3. Add the island to the archipelago. In the other session, check that the replay is locked, then solve the same daily island and inspect the contributor’s replay.
+4. Check sharing, 3D selection, the Field map, and the app layout on desktop and a physical mobile device.
+
+Use upload and playtest through the competition. [Official Reddit playtest instructions](https://developers.reddit.com/docs/guides/tools/playtest) · [Devvit CLI](https://developers.reddit.com/docs/guides/tools/devvit_cli)
 
 ## Source and license
 

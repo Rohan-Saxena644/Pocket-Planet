@@ -24,8 +24,8 @@ function Splash() {
           reducedMotion
         />
       </div>
-      <h1>{featuredPuzzle.title}</h1>
-      <p>Restore a tiny world, one decision at a time.</p>
+      <h1>Restore today’s island</h1>
+      <p>A little world. A little time. A million possibilities.</p>
       <button
         className="apply"
         type="button"
