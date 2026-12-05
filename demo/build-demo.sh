@@ -25,7 +25,7 @@ takes_dir=$(cd -- "$takes_dir" && pwd -P)
 [[ "$output" == *.mp4 ]] || fail 'Use an .mp4 output filename.'
 [[ ! -e "$output" && ! -L "$output" ]] || fail "Output already exists: $output"
 
-durations=(6 10 14 7 11 7)
+durations=(5 10 20 10 10 4)
 clips=()
 starts=()
 while IFS=$'\t' read -r file start extra || [[ -n "$file${start:-}${extra:-}" ]]; do
@@ -74,12 +74,12 @@ cp -- "$demo_dir/captions.srt" "$work/captions.srt"
   ffmpeg -hide_banner -loglevel error -nostdin -f concat -safe 1 -i parts.txt \
     -map 0:v:0 -an -sn -dn -map_metadata -1 -map_chapters -1 \
     -vf "subtitles=filename=captions.srt:force_style='$style'" \
-    -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -movflags +faststart final.mp4
+    -frames:v 1770 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -movflags +faststart final.mp4
 )
 
 actual=$(video_duration "$work/final.mp4")
 awk -v actual="$actual" \
-  'BEGIN { exit !(actual ~ /^[0-9]+([.][0-9]+)?$/ && actual >= 54.9 && actual <= 55.1 && actual < 60) }' \
+  'BEGIN { exit !(actual ~ /^[0-9]+([.][0-9]+)?$/ && actual >= 58.9 && actual <= 59 && actual < 60) }' \
   || fail "Unexpected export duration: ${actual}s"
 video=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$work/final.mp4")
 [[ "$video" == 1920x1080 ]] || fail "Unexpected dimensions: $video"

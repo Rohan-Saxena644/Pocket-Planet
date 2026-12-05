@@ -13,3 +13,5 @@ Pocket Planet uses the official Devvit React starter's Vite plugin, Hono server,
 The app retains signed-in play histories against Devvit identities for resume, streaks and collections. Contributor identity is absent from public cards and replay responses. The result share sheet is user-initiated and has copyable text as a fallback.
 
 Presentation settings stay local to the browser. Sound starts muted and only creates a Web Audio graph after an opted-in action. The 3D renderer batches cliff faces into one vertex-colored mesh, renders on demand, and pauses when the page is hidden. Low detail uses DPR 1, disables multisample antialiasing, and reduces vegetation and effects. The illustrated postcard projects game state without creating a WebGL canvas.
+
+Phase 6 keeps daily session state separate from the practice selection, allowing a UTC refresh to replace the daily run and retain practice progress. Client requests have a twelve-second timeout. The archive reads its contribution totals from its existing Redis sorted sets, and the downloadable SVG serializes the already-rendered postcard.

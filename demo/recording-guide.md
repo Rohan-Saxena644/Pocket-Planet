@@ -32,4 +32,4 @@ sudo apt install ffmpeg
 bash demo/build-demo.sh
 ```
 
-The default export is `demo/output/pocket-planet.mp4`. Follow [the edit plan](edit-plan.md) to review the result before uploading. [Official FFmpeg downloads](https://ffmpeg.org/download.html)
+The default export is `demo/output/pocket-planet.mp4`. Follow [the edit plan](edit-plan.md) to review the result before uploading. Put the verified playable Reddit URL in the video description and the Devpost entry. [Official FFmpeg downloads](https://ffmpeg.org/download.html)

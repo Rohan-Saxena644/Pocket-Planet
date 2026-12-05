@@ -2,15 +2,17 @@
 
 **A little world. A little time. A million possibilities.**
 
+Restore a miniature ecosystem in a few moves, then add your island to an archipelago built by your subreddit.
+
 ## Inspiration
 
 I wanted a daily puzzle where the reward is something you made. A tiny island is small enough to understand at a glance, but a dry river and a disconnected woodland give it room for surprises. One repaired channel can water a whole bank. A single meadow can turn two quiet patches into butterfly habitat. The daily format gives everyone the same starting point and makes it interesting to compare what they restored.
 
 ## What it does
 
-Pocket Planet is a daily ecosystem puzzle for Reddit Interactive Posts. Each UTC day brings one island, a few restoration goals, and a move budget. Use Rain, Plant, River, and Meadow to bring the island back to life. Preview a move or undo it while you’re experimenting. Completing the island reveals an illustrated postcard and a replay of your restoration.
+Pocket Planet is a daily ecosystem puzzle for Reddit Interactive Posts. Each UTC day brings one island, a few restoration goals, and a move budget. Use Rain, Plant, River, and Meadow to bring the island back to life. Preview a move or undo it while you’re experimenting. Completing the island reveals a downloadable illustrated postcard and a replay of your restoration.
 
-Signed-in players can resume the current puzzle, collect verified islands, and build a daily streak. After solving, they can choose to add their island to the subreddit’s Community Archipelago. Each week the collection brings those individual restorations together. The final layout and replay stay hidden until you solve the same daily puzzle yourself. Share result gives you a short summary that keeps your actual moves a surprise.
+Signed-in players can resume the current puzzle, collect verified islands, and build a daily streak. After solving, they can choose to add their island to the subreddit’s Community Archipelago. The weekly collection shows how many islands the subreddit has shared and lets players compare different approaches to the same starting board. The final layout and replay stay hidden until you solve the same daily puzzle yourself. Share result gives you a short summary that keeps your actual moves a surprise.
 
 ## How we built it
 
@@ -47,6 +49,13 @@ Reddit Devvit Web and Redis, TypeScript, React, Three.js, React Three Fiber, Hon
 3. On the daily island, select a tool and a patch, review the placement preview, and confirm. Complete the visible objectives within the move budget.
 4. After a signed-in daily win, choose **Add to archipelago** and confirm. **Compare today’s solutions** shows contributions on your solved daily island. **Reveal replay** opens the selected contribution after its spoiler notice.
 5. **My islands** reopens your verified restorations. **Share result** offers the Reddit share sheet and a copyable, spoiler-free summary. The **Field map** remains available for keyboard play.
+
+## Suggested gallery
+
+- The unrestored daily island inside its Reddit post, with the objectives in frame.
+- A connected channel watering a neighboring patch during an actual turn.
+- The verified result and its illustrated postcard.
+- The real archipelago after consenting players contribute. Use the actual empty state if no contributions are available.
 
 ## Submission inventory
 

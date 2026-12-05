@@ -37,14 +37,14 @@ In the authorized test subreddit, use its moderator menu and choose **Create a P
 ## Verify the playable post
 
 - Desktop and a physical mobile browser open the same UTC challenge, with usable touch targets and visible objectives.
-- As player A, make a move and reopen to confirm save and resume. Solve the daily puzzle and verify the result, rank, collection, and replay. Confirm adding it to the archipelago produces one card.
+- As player A, make a move and reopen to confirm save and resume. Solve the daily puzzle and verify the result, rank, collection, and replay. Download and open the SVG postcard. Confirm adding the island to the archipelago produces one card and increases the selected collection total by one.
 - As player B in the same installation, confirm the contributed replay is locked before a win. Solve the same daily challenge with a different sequence and inspect A’s contribution. Use authorized accounts and publish only contributions those account holders choose to share.
-- Check 3D selection at both detail settings, field map keyboard use, reduced motion, real WebGL fallback, and the native sharing path. Record browser/device and observed performance.
+- Check 3D selection at both detail settings, field map keyboard use, reduced motion, real WebGL fallback, the native sharing path, and the 2D goal order at a narrow width. Test a failed or stalled save and verify retry preserves the pending move. Record browser/device and observed performance.
 - Confirm the app listing, subreddit and playable permalink remain accessible on the intended version. Add the three verified URLs to the README and Devpost entry.
 
-## Publish the materials
+## Finalize the materials
 
 1. Use [the Devpost draft](DEVPOST.md), updating its verification wording and links once the live checks pass.
 2. Confirm source visibility from a signed-out browser if including the public GitHub URL. Add final stills of the actual Reddit app with consented test data.
-3. Record the optional [55-second demo](../demo/recording-guide.md), inspect the verified silent export, and get the owner’s authorization before uploading it.
+3. Record the optional [59-second demo](../demo/recording-guide.md), inspect the verified silent export, and get the owner’s authorization before uploading it.
 4. Complete the Devpost entry from the entrant’s account, including the actual listing, subreddit and post, and any optional links ready at submission time. [Hackathon page](https://redditgameofday2026.devpost.com/)

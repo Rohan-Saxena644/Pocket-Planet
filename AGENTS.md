@@ -2,7 +2,7 @@
 
 Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts. A handcrafted floating island is the game board. Players restore it with a small move budget, and can then share verified islands in a community archipelago.
 
-- Complete only the phase the user explicitly authorized. Phases 1–5 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing.
+- Complete only the phase the user explicitly authorized. Phases 1–6 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing.
 - Prioritize understandable, enjoyable play, visual identity, daily variety, real Reddit-native interactions and then engineering complexity.
 - Keep the engine pure TypeScript and deterministic. Three.js, React, browser time and animation never decide action legality, ecology or winning. Use bounded integer state and a versioned ruleset. Validate each released puzzle with a reproducible witness outside production responses.
 - Daily identity comes from server UTC. Preserve the published calendar and ruleset mappings. Replay bounded action sequences on the server and compute all competitive results there. Use trusted Reddit identity. Make submissions and contributions idempotent.
@@ -18,6 +18,8 @@ Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts
 2. Add river connectivity, meadow tools, richer habitats, deterministic replays, practice and curated daily puzzles with reproducible validation.
 3. Add UTC daily selection, Redis results and streaks, personal collection, verified shares and community archipelago. Schedule only as needed.
 4. Refine art, onboarding, restoration effects, optional sound and measured mobile performance.
-5. Verify the uploaded app and playable post, prepare Devpost and public repo materials, and produce a verified 50–55 second silent subtitled demo from actual gameplay. Preserve the private playtest workflow through the competition.
+5. Verify the uploaded app and playable post, prepare Devpost and public repo materials, and produce a verified 50–59 second silent subtitled demo from actual gameplay. Preserve the private playtest workflow through the competition.
+
+6. Improve competitive polish and release reliability. Defer live playtest, recording, and submission to the joint session.
 
 See [game design](docs/GAME_DESIGN.md), [architecture](docs/ARCHITECTURE.md) and [art direction](docs/ART_DIRECTION.md).

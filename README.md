@@ -2,7 +2,9 @@
 
 **A little world. A little time. A million possibilities.**
 
-Pocket Planet is a small ecosystem puzzle for Reddit. The same miniature island opens for everyone each UTC day. Connect the spring, grow a woodland, or bring wildlife back before your moves run out. **Practice** opens a collection of 15 islands, beginning with the Rain and Plant tutorial, **The Forgotten Spring**.
+Pocket Planet is a daily Reddit puzzle where a few moves bring a tiny ecosystem back to life and your restored island can join your subreddit’s archipelago.
+
+Everyone receives the same miniature island each UTC day. **Practice** offers 15 islands, beginning with the Rain and Plant tutorial, **The Forgotten Spring**.
 
 ## Preview
 
@@ -16,7 +18,7 @@ Screenshots from a local browser. The playable Reddit post and app listing are p
 
 1. Choose a tool available on the island, select a patch, and read the preview before committing.
 2. Use **Rain** to moisten a patch and its edge neighbors, **Plant** to extend the woodland, **River** to reconnect marked dry channels, and **Meadow** to sow wildflowers on moist soil.
-3. Finish the objectives before the move budget runs out. Experiment with **Undo** and **Restart**. After restoring an island, you can replay your own moves.
+3. Finish the objectives before the move budget runs out. Experiment with **Undo** and **Restart**. After restoring an island, replay your moves or download its illustrated SVG postcard.
 4. Use **Field map** for a lightweight 2D view. Use the arrow keys to move between patches and Enter to select. The game switches to the map if WebGL fails.
 5. Open **Game settings** to replay the tutorial, enable sound, or switch 3D detail. Motion follows your device preference. Sound starts muted.
 
@@ -26,7 +28,7 @@ Water flows through edge-connected channels and keeps the neighboring soil moist
 
 The 15-island schedule rolls over at midnight UTC. Signed-in Reddit players can resume the current puzzle, build a streak, and revisit verified restorations in **My islands**. Daily place is based on moves used among successful players. Equal move counts share a place, and your first verified win locks the result for that day.
 
-After a daily win, choose **Add to archipelago** to share your restored island anonymously with the subreddit. Browse the weekly collection or choose **Compare today’s solutions**. A miniature and replay unlock once you have a verified win on that date, and opening the replay requires an explicit spoiler confirmation. **Share result** opens Reddit’s share sheet and provides copyable text with no placements. Guest play and practice stay in the current session.
+After a daily win, choose **Add to archipelago** to share your restored island anonymously with the subreddit. See how many islands the subreddit has shared in the weekly collection, or choose **Compare today’s solutions**. A miniature and replay unlock once you have a verified win on that date, and opening the replay requires an explicit spoiler confirmation. **Share result** opens Reddit’s share sheet and provides copyable text with no placements. Guest play and practice stay in the current session.
 
 ## Local development
 
@@ -67,7 +69,7 @@ Use upload and playtest through the competition. [Official Reddit playtest instr
 
 ## Release
 
-The [release checklist](docs/RELEASE.md) covers the pinned Devvit installation, independent-account access check, and required judging links. The [Devpost draft](docs/DEVPOST.md) and [silent demo workflow](demo/recording-guide.md) are in this repository. The configured source remote is [Pocket Planet on GitHub](https://github.com/Rohan-Saxena644/Pocket-Planet).
+The [release checklist](docs/RELEASE.md) covers the pinned Devvit installation, independent-account access check, and required judging links. The [Devpost draft](docs/DEVPOST.md) and [59-second silent demo workflow](demo/recording-guide.md) are in this repository. The configured source remote is [Pocket Planet on GitHub](https://github.com/Rohan-Saxena644/Pocket-Planet). See the [final audit](docs/RELEASE_AUDIT.md) for current test coverage and live checks.
 
 ## Source and license
 
