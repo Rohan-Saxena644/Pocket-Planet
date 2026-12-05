@@ -33,7 +33,7 @@ export function IslandViewport(props: IslandProps) {
   return (
     <section className="viewport" aria-label="Interactive island">
       <div className="viewport-caption">
-        <span className="weather-dot" /> Spring basin
+        <span className="weather-dot" /> Island survey
       </div>
       {!failed && (
         <button
@@ -59,7 +59,9 @@ export function IslandViewport(props: IslandProps) {
       {failed && (
         <p className="fallback-note">3D unavailable · field map active</p>
       )}
-      <div className="viewport-foot">Select a patch to inspect it</div>
+      <div className="viewport-foot">
+        {props.onSelect ? 'Select a patch to inspect it' : 'Replay view'}
+      </div>
     </section>
   );
 }

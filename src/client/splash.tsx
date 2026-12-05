@@ -1,7 +1,7 @@
 import { requestExpandedMode } from '@devvit/web/client';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { forgottenSpring } from '../shared/puzzles/forgotten-spring.ts';
+import { featuredPuzzle } from '../shared/puzzles/catalog.ts';
 import { start } from '../shared/engine/rules.ts';
 import { Icon, Wordmark } from './icons.tsx';
 import MapBoard from './scene/MapBoard.tsx';
@@ -14,16 +14,17 @@ function Splash() {
       <Wordmark />
       <div className="splash-art" aria-hidden="true" inert>
         <MapBoard
-          game={start(forgottenSpring)}
-          onSelect={() => {}}
+          game={start(featuredPuzzle)}
+          onSelect={undefined}
           selected={undefined}
           suggested={undefined}
+          marked={[]}
           preview={[]}
           effect={undefined}
           reducedMotion
         />
       </div>
-      <h1>{forgottenSpring.title}</h1>
+      <h1>{featuredPuzzle.title}</h1>
       <p>Restore a tiny world, one decision at a time.</p>
       <button
         className="apply"

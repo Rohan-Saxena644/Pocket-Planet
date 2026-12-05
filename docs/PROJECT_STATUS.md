@@ -1,22 +1,26 @@
 # Project status
 
-**Phase 1 partially completed.** The island, pure simulation, React interface, procedural Three.js scene, 2D field map, initial Devvit wiring and project documents are implemented. The full build and real playtest are pending.
+**Phase 2 gameplay implemented.** The full production build, dependency lockfile and Reddit/3D verification remain blocked by npm registry access. Phase 1's underlying Devvit playtest is still open.
+
+## Implemented
+
+- Ruleset 2 adds River and Meadow, spring connectivity, irrigated banks, blooming meadows, rabbit and butterfly habitats, objective previews and three restoration grades.
+- The library contains 15 curated islands. Willow Run is fixed as the featured island and The Forgotten Spring remains the ruleset 1 tutorial. Practice retains separate in-session runs. Completed runs support manual and timed replay.
+- Phase 2 stops at the curated library. Server UTC rotation, Reddit identity, persistence, submissions and community views are Phase 3 work.
 
 ## Verified on December 5, 2026
 
-- Linux shell with Node.js v26.13.1, npm 11.20.0 and Git 2.43.0. The Devvit CLI was unavailable.
-- Seven Vitest tests and ESLint passed with locally available tooling. The shared engine, puzzle tests and map modules passed a scoped TypeScript check. The four-move witness solves both objectives and produces rabbit habitat. The tests also check invalid actions, determinism, moisture bounds, connectivity, undo and restart.
-- The React and 2D map code bundled locally in an isolated smoke-test build that excluded the unavailable 3D import. Headless Firefox exited before rendering, so interactive browser verification is pending.
-- The npm install attempt failed with `ENOTFOUND registry.npmjs.org`. The Devvit, Hono and Three.js/Fiber dependencies could not be installed, so the lockfile, full type check and production build are pending. `npm run dev` stopped at `devvit: not found` before account sign-in.
-- The 3D viewport, pointer and touch interaction, Reddit server communication and physical mobile performance still need an actual browser test. There are no deployed playtest links or measured FPS in this session.
-- The workspace exposed an empty, read-only `.git`. Phase 1 commits were prepared in an isolated Git directory and exported to the repository's ignored `pocket-planet-phase-1.bundle`.
+- Node.js 26.13.1, npm 11.20.0. Lint and formatting passed with locally available tooling. The scoped TypeScript check passed for the engine, library, validation scripts, tests and map.
+- All 28 Vitest tests passed, including 240 seeded property cases for legal/illegal actions, undo and deterministic replay. The validator replayed winning witnesses for all 15 islands within budget and par.
+- Headless Firefox passed an isolated 2D browser harness at 390px and 1160px. It exercised refusal of an invalid placement, River and Meadow previews, a win, manual replay in both directions, undo, restart, practice switching and separate featured/practice state. The harness exercised actual React components with the 3D route excluded from its build.
+- `npm install` failed at `registry.npmjs.org` with `ENOTFOUND`. The full type check and build could not resolve Devvit, Hono and Three.js/Fiber. `npm run dev` stopped at `devvit: not found`. The 3D renderer, touch on physical hardware and Reddit hosting remain unverified.
+- The sandbox still exposes an empty, read-only `.git`. The implementation commits are recoverable from `pocket-planet-phase-2.bundle`.
 
-## Close Phase 1
+## Close the verification gaps
 
-1. Run `npm install` in a network-enabled terminal, retain the resulting `package-lock.json`, and run the checks in the [README](../README.md).
-2. Use the documented Reddit browser login, upload and playtest workflow. Keep the post in an authorized test community and record its actual URL and version.
-3. Verify 3D rendering and pointer/touch selection in an Interactive Post. Solve the island, test undo and restart, and check Field map and WebGL failure behavior on desktop and mobile.
+1. Run `npm install` from a network-enabled terminal to write the lockfile, then run the full checks in the [README](../README.md).
+2. Sign in with Reddit, upload and start a private playtest. Open the interactive post and check the full game on desktop and physical mobile. Record the actual post URL, version and results.
 
 ## Next phase
 
-Phase 2 awaits explicit authorization. Expand the ecosystem tools, deterministic replays and practice play, and build a curated, validated collection of daily puzzles. Server persistence, scheduling, community features and submission materials are later milestones.
+Phase 3 awaits explicit authorization. Add server-authoritative UTC rotation, Redis-backed progress, server-verified submissions, streaks and the community archipelago.

@@ -7,16 +7,16 @@ import {
 } from '@devvit/web/server';
 import type { UiResponse } from '@devvit/web/shared';
 import { Hono } from 'hono';
-import { forgottenSpring } from '../shared/puzzles/forgotten-spring.ts';
+import { featuredPuzzle } from '../shared/puzzles/catalog.ts';
 
 const app = new Hono();
 
-app.get('/api/init', (request) => request.json({ puzzle: forgottenSpring }));
+app.get('/api/init', (request) => request.json({ puzzle: featuredPuzzle }));
 
 app.post('/internal/menu/post-create', async (request) => {
   try {
     const post = await reddit.submitCustomPost({
-      title: 'Pocket Planet · The Forgotten Spring',
+      title: 'Pocket Planet · Restore a tiny world',
     });
     return request.json<UiResponse>({
       navigateTo: `https://www.reddit.com/r/${context.subredditName}/comments/${post.id.replace(/^t3_/, '')}`,

@@ -1,16 +1,24 @@
 # Game design
 
-**A little world. A little time. A million possibilities.** A two-to-five-minute daily puzzle in which players turn a damaged floating island into a living diorama. Daily rotation and community features belong to later phases.
+**A little world. A little time. A million possibilities.** Pocket Planet is a two-to-five-minute restoration puzzle. Use a small set of tools to turn a damaged floating island into a living diorama.
 
-## The Forgotten Spring
+## Ruleset 2
 
-The tutorial island is a 5 × 5 footprint with four missing corners. There are five moves. Wake the two named wildflower beds and build a single connected woodland of four tiles. A short field guide reacts to objective progress and can be toggled. On success the restored island stays visible, with its rabbit habitat and moves used.
+- Patches connect along shared edges. Diagonals do not carry water or connect habitats. Soil moisture is a bounded integer from zero to three.
+- **Rain** adds two moisture to the chosen soil patch and one to edge-adjacent soil. Rain that changes nothing is invalid.
+- **Plant** turns grass or bare soil with at least two moisture into woodland and consumes one moisture. Healthy woodland has at least one moisture.
+- **River** opens a marked dry channel. Distance to a spring does not affect whether the channel can be dug. Until a continuous open route reaches a spring it stays dry. An open channel or basin can carry water along the route. Filled water patches bring neighboring soil to at least two moisture, resolving after each move and at the start.
+- **Meadow** sows wildflowers on grass or bare soil with at least two moisture. Existing seedbeds bloom at the same threshold.
+- A blooming meadow that touches healthy woodland or another blooming meadow supports butterflies. Each qualifying patch counts toward the pollinator objective. Four connected healthy woodland tiles provide rabbit shelter. A wildlife objective counts the two habitat types, rather than individual animals.
+- Previews use the actual transition. Valid committed moves cost one. Undo removes the last entry from history and restart reconstructs the initial island. Win by completing all goals, including on the last move. A replay reconstructs the initial island and every committed step.
+- **Perfect Harmony** is a win at or under the island's par. **Flourishing** is a win above par with a move to spare. **Restored** is a win on the last move. Par is a curated target verified by a witness, rather than a claim of optimality.
 
-- Each spot shares edges with up to four neighbors. Diagonals never count.
-- Rain adds two moisture at the target and one to each adjacent soil tile, capped at three. Water and rock neither accept Rain as targets nor gain soil moisture. A shower that changes nothing is invalid.
-- Plant turns grass or bare soil with at least two moisture into woodland and consumes one moisture there. Plants stay healthy at one or more moisture. There is no passive decay in this slice.
-- Both seedbeds bloom at two moisture. The woodland goal uses the largest edge-connected component of healthy forest. It attracts one rabbit to the first tile of the qualifying component.
-- A preview evaluates the same transition as commit. Valid moves cost one, invalid moves cost nothing, and undo removes the last action from the canonical history. Restart returns to the curated initial board.
-- Complete both goals to win, even on the final move. With zero moves and an unmet goal the run ends. Undo and restart remain available.
+Resolution order is tool effect, water connectivity and irrigation, woodland/blooms/habitats, objectives and grade, then environmental events and changed IDs. Updates use complete board snapshots at each stage. Nothing decays per turn or uses real-time weather.
 
-Developer witness in the tests uses zero-based `x,z` IDs. Rain `1,2`, Rain `2,1`, Plant `2,1`, Plant `2,2`. The field map labels the same spots C2, B3, B3 and C3. The final planting can also happen at A4. The first shower reaches both beds, and the second moistens an edge-linked route south from the existing grove.
+## Island collection
+
+The fixed featured puzzle, **Willow Run**, introduces River and Meadow. **Practice** includes 15 curated islands across channel routing, woodland corridors, pollinator pairs, rain efficiency and mixed habitat objectives. Each board has two or three goals and a stored witness that meets its budget. Switching modes or practice islands preserves the separate runs while the app is open.
+
+**The Forgotten Spring** preserves ruleset 1. It gives five moves to water two adjacent wildflower beds and build four connected trees using Rain and Plant. Its freshwater is decorative for this tutorial. Rain C2, Rain B3, Plant B3, Plant C3 is a verified four-move solution.
+
+Server UTC rotation and competitive results begin in Phase 3.

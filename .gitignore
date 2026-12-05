@@ -7,4 +7,4 @@ coverage/
 !.env.example
 *.local
 .DS_Store
-pocket-planet-phase-1.bundle
+pocket-planet-phase-*.bundle

@@ -556,3 +556,124 @@ h1 {
     transition-duration: 0s !important;
   }
 }
+
+.game-switches {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.practice-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  padding-top: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.practice-picker select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #b4c4ae;
+  border-radius: 8px;
+  background: #eff0e2;
+  font: inherit;
+  color: var(--ink);
+}
+.tool {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 52px;
+  padding-inline: 2px;
+}
+.tool span {
+  font-size: 0.74rem;
+}
+.terrain-bed {
+  background: #cbb994;
+  color: #5b4b34;
+  border-style: dashed;
+}
+.terrain-river {
+  background: #bda585;
+  color: #5d452c;
+}
+.terrain-basin {
+  background: #c7b58e;
+  color: #534c32;
+}
+.map-tile.flowing {
+  background: #98c9c7;
+  color: #285d62;
+}
+.map-tile {
+  position: relative;
+}
+.map-tile:disabled:hover {
+  box-shadow: none;
+}
+.map-target {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  border: 1px solid #54462e;
+  background: #fae1a1;
+  transform: rotate(45deg);
+}
+.goal-preview {
+  margin: 4px 0 0;
+  color: #285741;
+  font-weight: 650;
+}
+.replay-button {
+  margin-top: 10px;
+}
+.replay-controls p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.replay-controls .journal-actions {
+  justify-content: space-between;
+}
+@media (max-width: 370px) {
+  .game-switches {
+    gap: 6px;
+  }
+  .guide-button {
+    padding-inline: 3px;
+  }
+}
+
+.game-header .wordmark,
+.game-switches button {
+  white-space: nowrap;
+}
+@media (max-width: 790px) {
+  .viewport {
+    height: clamp(256px, 35dvh, 326px);
+  }
+}
+@media (max-width: 440px) {
+  .game-switches {
+    gap: 8px;
+  }
+  .game-switches .guide-button[aria-expanded] span {
+    display: none;
+  }
+  .game-switches .guide-button[aria-expanded] {
+    width: 44px;
+    justify-content: center;
+  }
+  .viewport:has(.fallback-note) .viewport-foot {
+    display: none;
+  }
+}
+@media (max-width: 335px) {
+  .game-header .wordmark {
+    font-size: 1.14rem;
+    gap: 6px;
+  }
+}

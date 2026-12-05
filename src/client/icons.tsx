@@ -13,9 +13,12 @@ type IconName =
   | 'map'
   | 'cube'
   | 'water'
+  | 'channel'
+  | 'basin'
   | 'rock'
   | 'dry'
   | 'grass'
+  | 'butterfly'
   | 'rabbit'
   | 'arrow';
 
@@ -75,6 +78,18 @@ const paths: Record<IconName, ReactNode> = {
       <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zm0 9 8-4.5M12 12 4 7.5m8 4.5v9" />
     </>
   ),
+  channel: (
+    <>
+      <path d="m4 18 6-4 4-7 6-3m-9 15 4-3 4-7" />
+      <path d="m5 7 2-1m13 12 1-2" />
+    </>
+  ),
+  basin: (
+    <>
+      <path d="M3 10c1-4 17-4 18 0 2 7-2 10-9 10S1 17 3 10Z" />
+      <path d="M3 10c0 3 18 3 18 0" />
+    </>
+  ),
   water: (
     <>
       <path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 15c3-4 6 4 9 0s6 4 9 0" />
@@ -84,6 +99,9 @@ const paths: Record<IconName, ReactNode> = {
   dry: <path d="m3 8 6 3 3-4 2 5 7 2M9 11l-2 6m7-5 2 6" />,
   grass: (
     <path d="M6 19c0-7-2-8-3-9m9 9c0-8-2-12-4-14m5 14c1-7 4-10 8-11m-6 11c1-3 3-4 5-4" />
+  ),
+  butterfly: (
+    <path d="M12 12c-4-8-10-7-8-2 1 2 3 3 5 3-4 1-3 6 0 5 2 0 3-2 3-4m0-2c4-8 10-7 8-2-1 2-3 3-5 3 4 1 3 6 0 5-2 0-3-2-3-4m-2-7 2 3 2-3" />
   ),
   rabbit: (
     <>

@@ -2,7 +2,7 @@
 
 Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts. A handcrafted floating island is the game board. Players restore it with a small move budget, then later phases will let them share verified islands in a community archipelago.
 
-- Complete only the phase the user explicitly authorized. Phase 1 is the first island and Devvit playtest. Read [project status](docs/PROJECT_STATUS.md) before continuing.
+- Complete only the phase the user explicitly authorized. Phases 1 and 2 are authorized. Read [project status](docs/PROJECT_STATUS.md) before continuing. Phase 3 requires explicit authorization.
 - Prioritize understandable, enjoyable play, visual identity, daily variety, real Reddit-native interactions and then engineering complexity.
 - Keep the engine pure TypeScript and deterministic. Three.js, React, browser time and animation never decide action legality, ecology or winning. Use bounded integer state and a versioned ruleset. Validate each released puzzle with a reproducible witness outside production responses.
 - Later daily identity comes from server UTC. Replay bounded action sequences on the server and compute all competitive results there. Use trusted Reddit identity. Make submissions and contributions idempotent.
@@ -10,7 +10,7 @@ Pocket Planet is an original daily ecosystem puzzle for Reddit Interactive Posts
 - Use original procedural art, mobile-friendly hit areas, reduced-motion support and clear action previews. Use the same rules across renderers.
 - Avoid external infrastructure, paid services, system installs and unrelated changes. Ask only for account, permission, service or unavoidable manual testing blockers. Never request credentials in chat.
 - Create no public posts, communities, comments, app-review requests or YouTube uploads without explicit authorization. Use documented private playtesting. Record only verification actually performed.
-- Check lint, types, tests and build where available. Update [status](docs/PROJECT_STATUS.md) with exact blockers before stopping. Commit authorized project work when Git access permits.
+- Check lint, types, tests, the puzzle validator and build where available. Update [status](docs/PROJECT_STATUS.md) with exact blockers before stopping. Commit authorized project work when Git access permits.
 
 ## Roadmap
 

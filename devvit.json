@@ -13,7 +13,7 @@
     "items": [
       {
         "label": "Create a Pocket Planet playtest post",
-        "description": "Open The Forgotten Spring",
+        "description": "Open the featured island",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"

@@ -17,7 +17,7 @@ import {
   DoubleSide,
 } from 'three';
 import type { Group, Mesh, Object3D } from 'three';
-import { MEADOW_MOISTURE } from '../../shared/engine/rules.ts';
+import { adjacent, MEADOW_MOISTURE } from '../../shared/engine/rules.ts';
 import type { Tile } from '../../shared/engine/rules.ts';
 import type { IslandProps } from './types.ts';
 
@@ -40,6 +40,10 @@ const paint = {
   reed: color('#708751'),
   blossom: color('#ffd776'),
   paleBlossom: color('#fff2c1'),
+  channel: color('#a98355'),
+  shallow: color('#5aaab0'),
+  bankMark: color('#f3d797'),
+  wings: color('#eab468'),
   hare: color('#c48e63'),
   cream: color('#f3dfb2'),
   eye: color('#3a372c'),
@@ -71,6 +75,9 @@ const palette = {
   bloom: ['#b8c971', '#b9cb77', '#b3c56d'],
   water: ['#70babb', '#79c2bd', '#69b4b6'],
   rock: ['#aab09b', '#b6b9a2', '#a6ad96'],
+  bed: ['#bdad7c', '#c8b080', '#c4ae84'],
+  river: ['#bcaa7e', '#bdab86', '#c4ac80'],
+  basin: ['#bbad88', '#c4af8a', '#c0ae80'],
 };
 
 type Point = [number, number, number];
@@ -372,6 +379,12 @@ const Details = memo(function Details({
       </group>
     );
   }
+  if (
+    tile.terrain === 'bed' ||
+    tile.terrain === 'river' ||
+    tile.terrain === 'basin'
+  )
+    return null;
   if (tile.terrain === 'dry') {
     return (
       <group rotation={[0, tile.x + tile.z, 0]}>
@@ -524,12 +537,97 @@ function CameraAndContext({ onFailure }: { onFailure: () => void }) {
   return null;
 }
 
+function channelTile(tile: Tile) {
+  return (
+    tile.terrain === 'bed' ||
+    tile.terrain === 'river' ||
+    tile.terrain === 'basin' ||
+    tile.terrain === 'water'
+  );
+}
+
+function Channel({
+  tile,
+  wet,
+  links,
+}: {
+  tile: Tile;
+  wet: boolean;
+  links: readonly { tile: Tile; wet: boolean }[];
+}) {
+  if (!channelTile(tile)) return null;
+  const riverWidth = tile.terrain === 'bed' ? 0.16 : 0.28;
+  const center = tile.terrain === 'basin' ? 0.4 : riverWidth / 2;
+  return (
+    <group>
+      {tile.terrain !== 'water' && (
+        <mesh
+          geometry={disc}
+          material={wet ? paint.shallow : paint.channel}
+          position-y={0.044}
+          rotation-x={-Math.PI / 2}
+          scale={[center, center * 0.83, 1]}
+        />
+      )}
+      {links.map(({ tile: neighbor, wet: neighborWet }) => {
+        if (tile.terrain === 'water' && !neighborWet) return null;
+        const x = neighbor.x - tile.x;
+        const z = neighbor.z - tile.z;
+        const flowing = wet && neighborWet;
+        const length = flowing ? 0.59 : 0.43;
+        return (
+          <mesh
+            key={neighbor.id}
+            geometry={square}
+            material={flowing ? paint.shallow : paint.channel}
+            position={[(x * length) / 2, 0.047, (z * length) / 2]}
+            scale={[x ? length : riverWidth, 0.009, z ? length : riverWidth]}
+          />
+        );
+      })}
+      {wet && tile.terrain !== 'water' && (
+        <mesh
+          geometry={square}
+          material={paint.waterLine}
+          position={[0.022, 0.059, 0.01]}
+          scale={[0.12, 0.005, 0.018]}
+        />
+      )}
+    </group>
+  );
+}
+
+function Butterfly() {
+  return (
+    <group position={[-0.1, 0.42, 0.1]} rotation={[0, 0.42, 0]}>
+      <mesh
+        geometry={canopy}
+        material={paint.eye}
+        scale={[0.026, 0.028, 0.075]}
+      />
+      {[-1, 1].map((side) => (
+        <mesh
+          key={side}
+          geometry={canopy}
+          material={paint.wings}
+          position={[side * 0.06, 0.025, 0]}
+          rotation={[0, side * 0.34, side * 0.5]}
+          scale={[0.086, 0.025, 0.072]}
+        />
+      ))}
+    </group>
+  );
+}
+
 function Ground({
   island,
   tile,
   original,
   selected,
   highlighted,
+  marked,
+  wet,
+  links,
   growing,
   onSelect,
 }: {
@@ -538,8 +636,11 @@ function Ground({
   original: boolean;
   selected: boolean;
   highlighted: boolean;
+  marked: boolean;
+  wet: boolean;
+  links: readonly { tile: Tile; wet: boolean }[];
   growing: boolean;
-  onSelect: (id: string) => void;
+  onSelect: IslandProps['onSelect'];
 }) {
   const hover = useRef<Mesh>(null);
   const invalidate = useThree((state) => state.invalidate);
@@ -555,7 +656,7 @@ function Ground({
         geometry={island.top}
         material={island.materials[ground]}
         onPointerOver={() => {
-          if (hover.current) hover.current.visible = true;
+          if (onSelect && hover.current) hover.current.visible = true;
           invalidate();
         }}
         onPointerOut={() => {
@@ -564,7 +665,7 @@ function Ground({
         }}
         onClick={(event) => {
           event.stopPropagation();
-          onSelect(tile.id);
+          onSelect?.(tile.id);
         }}
       />
       {island.edges.map(({ geometry, material }) => (
@@ -587,6 +688,16 @@ function Ground({
             rotation-x={-Math.PI / 2}
           />
         )}
+        <Channel tile={tile} wet={wet} links={links} />
+        {marked && (
+          <mesh
+            geometry={square}
+            material={paint.bankMark}
+            position={[0.31, 0.09, 0.32]}
+            rotation-y={Math.PI / 4}
+            scale={[0.14, 0.105, 0.14]}
+          />
+        )}
         <Growth key={tile.terrain} animate={growing}>
           <Details tile={tile} original={original} />
         </Growth>
@@ -599,6 +710,7 @@ export default function IslandScene({
   game,
   selected,
   suggested,
+  marked,
   preview,
   effect,
   reducedMotion,
@@ -622,7 +734,18 @@ export default function IslandScene({
   );
   const eventTile = game.tiles.find((tile) => tile.id === effect?.tileId);
   const rabbitTile = game.tiles.find((tile) => tile.id === game.rabbit);
-  const planted = effect?.tool === 'plant' && !reducedMotion;
+  const growing =
+    (effect?.tool === 'plant' || effect?.tool === 'meadow') && !reducedMotion;
+  const butterflyTiles = game.pollinators.slice(0, 3);
+  const neighbors = useMemo(
+    () =>
+      game.puzzle.tiles.map((tile) =>
+        game.puzzle.tiles.filter(
+          (neighbor) => channelTile(neighbor) && adjacent(tile, neighbor),
+        ),
+      ),
+    [game.puzzle.tiles],
+  );
   return (
     <Canvas
       className="world-canvas"
@@ -655,10 +778,25 @@ export default function IslandScene({
             original={game.puzzle.tiles[i].terrain === 'forest'}
             selected={tile.id === selected}
             highlighted={tile.id === suggested || preview.includes(tile.id)}
-            growing={planted && tile.id === eventTile?.id}
+            marked={marked.includes(tile.id)}
+            wet={game.connectedWater.includes(tile.id)}
+            links={neighbors[i].map((neighbor) => ({
+              tile: neighbor,
+              wet: game.connectedWater.includes(neighbor.id),
+            }))}
+            growing={growing && tile.id === eventTile?.id}
             onSelect={onSelect}
           />
         ))}
+        {game.tiles
+          .filter(({ id }) => butterflyTiles.includes(id))
+          .map((tile) => (
+            <group key={tile.id} position={[tile.x - 2, 0, tile.z - 2]}>
+              <Growth animate={!reducedMotion}>
+                <Butterfly />
+              </Growth>
+            </group>
+          ))}
         {rabbitTile && (
           <group position={[rabbitTile.x - 2, 0.02, rabbitTile.z - 2]}>
             <Growth animate={!reducedMotion}>

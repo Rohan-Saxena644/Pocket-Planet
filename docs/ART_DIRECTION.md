@@ -6,3 +6,5 @@ Pocket Planet is a floating botanical diorama on a cream field-journal page. Kee
 - Use angular pines, clustered deciduous crowns, flat teal water with highlights, faceted boulders, cracked soil, and gold meadow blooms. The first wildlife silhouette is a long-eared rabbit.
 - Use one hemisphere light, one directional light and simple contact shapes. Fix the orthographic view, cap device pixel ratio at 1.5, and redraw on demand. Keep rain, growth and wildlife entrance short. Honor reduced motion.
 - The 2D field map uses the same palette and icon silhouettes, with visible focus and named terrain. All models and UI icons are procedural or authored in this repository. No external imagery, font requests or audio are required.
+
+Ruleset 2 uses thin warm cut lines for dry channels, continuous teal water and pale glints for connected rivers, and shallow oval bowls for basins. Gold markers identify unfulfilled patch objectives. Butterflies have amber wings and appear above blooming habitat. The map uses distinct channel and basin symbols alongside color.
