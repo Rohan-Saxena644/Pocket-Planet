@@ -9,6 +9,9 @@ type IconName =
   | 'flower'
   | 'tree'
   | 'check'
+  | 'settings'
+  | 'volume'
+  | 'mute'
   | 'help'
   | 'map'
   | 'cube'
@@ -62,6 +65,24 @@ const paths: Record<IconName, ReactNode> = {
     </>
   ),
   check: <path d="m5 12 4 4L19 6" />,
+  settings: (
+    <>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+      <circle cx="8" cy="6" r="2" fill="var(--paper)" />
+      <circle cx="15" cy="12" r="2" fill="var(--paper)" />
+      <circle cx="10" cy="18" r="2" fill="var(--paper)" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M4 10h4l5-4v12l-5-4H4Zm12-1c2 2 2 4 0 6m2-8c3 3 3 7 0 10" />
+    </>
+  ),
+  mute: (
+    <>
+      <path d="M4 10h4l5-4v12l-5-4H4Zm12 0 4 4m0-4-4 4" />
+    </>
+  ),
   help: (
     <>
       <circle cx="12" cy="12" r="9" />

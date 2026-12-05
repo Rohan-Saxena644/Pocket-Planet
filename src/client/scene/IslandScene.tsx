@@ -1,9 +1,11 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { memo, useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   BoxGeometry,
   CircleGeometry,
+  RingGeometry,
+  Color,
   ConeGeometry,
   CylinderGeometry,
   DodecahedronGeometry,
@@ -20,6 +22,8 @@ import type { Group, Mesh, Object3D } from 'three';
 import { adjacent, MEADOW_MOISTURE } from '../../shared/engine/rules.ts';
 import type { Tile } from '../../shared/engine/rules.ts';
 import type { IslandProps } from './types.ts';
+import { islandSeason, sceneTints } from './appearance.ts';
+import type { Season } from './appearance.ts';
 
 const canopy = new IcosahedronGeometry(1, 1);
 const stone = new DodecahedronGeometry(1, 0);
@@ -33,6 +37,8 @@ const paint = {
   pine: color('#35644a'),
   pineLight: color('#608653'),
   leaf: color('#739b4b'),
+  autumn: color(sceneTints.golden.crown),
+  fogLeaf: color(sceneTints.mist.crown),
   lime: color('#a5b462'),
   stone: color('#a5a799'),
   darkStone: color('#838d83'),
@@ -57,6 +63,23 @@ const paint = {
     transparent: true,
     opacity: 0.17,
     depthWrite: false,
+  }),
+  wetRing: new MeshBasicMaterial({
+    color: '#d6ece3',
+    opacity: 0.67,
+    transparent: true,
+    depthWrite: false,
+  }),
+  goldRing: new MeshBasicMaterial({
+    color: '#ffe7a3',
+    opacity: 0.72,
+    transparent: true,
+    depthWrite: false,
+  }),
+  cliff: new MeshLambertMaterial({
+    vertexColors: true,
+    side: DoubleSide,
+    flatShading: true,
   }),
   baseShadow: new MeshBasicMaterial({
     color: '#314a45',
@@ -115,6 +138,9 @@ function buildLand(tiles: readonly Tile[]) {
     return material;
   };
   const occupied = new Set(tiles.map((tile) => tile.id));
+  const cliffPositions: number[] = [];
+  const cliffIndices: number[] = [];
+  const cliffColors: number[] = [];
   const banks = [
     { depth: 0.13, scale: 1.014, shades: ['#97a168', '#a7ad72'] },
     { depth: 0.42, scale: 0.982, shades: ['#b7805c', '#c38e69'] },
@@ -134,33 +160,38 @@ function buildLand(tiles: readonly Tile[]) {
       `${x},${z + 1}`,
       `${x - 1},${z}`,
     ];
-    const edges = neighbors.flatMap((neighbor, edge) => {
-      if (occupied.has(neighbor)) return [];
-      let [from, to] = [top[edge], top[(edge + 1) % 4]];
-      return banks.map(({ depth, scale, shades }, layer) => {
+    neighbors.forEach((neighbor, edge) => {
+      if (occupied.has(neighbor)) return;
+      const next = (edge + 1) % 4;
+      let [from, to] = [top[edge], top[next]];
+      banks.forEach(({ depth, scale, shades }, layer) => {
         const lower = (point: Point): Point => [
           point[0] * scale,
-          -depth + Math.sin(point[0] * 4 + point[2] * 5) * 0.035,
+          -depth + Math.sin(point[0] * 4 + point[2] * 5) * 0.045,
           point[2] * scale,
         ];
         const bottomFrom = lower(top[edge]);
-        const bottomTo = lower(top[(edge + 1) % 4]);
-        const geometry = surface(
-          [from, to, bottomTo, bottomFrom],
-          [0, 1, 2, 0, 2, 3],
+        const bottomTo = lower(top[next]);
+        const offset = cliffPositions.length / 3;
+        cliffPositions.push(...from, ...to, ...bottomTo, ...bottomFrom);
+        cliffIndices.push(
+          offset,
+          offset + 1,
+          offset + 2,
+          offset,
+          offset + 2,
+          offset + 3,
         );
+        const shade = new Color(shades[(x + edge + z + layer) % 2]);
+        for (let vertex = 0; vertex < 4; vertex++)
+          cliffColors.push(shade.r, shade.g, shade.b);
         from = bottomFrom;
         to = bottomTo;
-        return {
-          geometry,
-          material: materialFor(shades[(x + edge + z + layer) % 2]),
-        };
       });
     });
     return {
       id,
       top: surface(top, [0, 2, 1, 0, 3, 2]),
-      edges,
       materials: Object.fromEntries(
         Object.entries(palette).map(([ground, variants]) => [
           ground,
@@ -169,7 +200,12 @@ function buildLand(tiles: readonly Tile[]) {
       ),
     };
   });
-  return { land, colors };
+  const cliff = new BufferGeometry();
+  cliff.setAttribute('position', new Float32BufferAttribute(cliffPositions, 3));
+  cliff.setAttribute('color', new Float32BufferAttribute(cliffColors, 3));
+  cliff.setIndex(cliffIndices);
+  cliff.computeVertexNormals();
+  return { land, colors, cliff };
 }
 
 const markerShape = new Shape();
@@ -226,10 +262,12 @@ function Tree({
   position,
   pine = false,
   size = 1,
+  season,
 }: {
   position: Point;
   pine?: boolean;
   size?: number;
+  season: Season;
 }) {
   return (
     <group position={position} scale={size}>
@@ -259,7 +297,13 @@ function Tree({
         <>
           <mesh
             geometry={canopy}
-            material={paint.leaf}
+            material={
+              season === 'golden'
+                ? paint.autumn
+                : season === 'mist'
+                  ? paint.fogLeaf
+                  : paint.leaf
+            }
             position={[0, 0.51, 0]}
             scale={[0.25, 0.31, 0.23]}
           />
@@ -310,9 +354,13 @@ const Meadow = memo(function Meadow({ blooming }: { blooming: boolean }) {
 const Details = memo(function Details({
   tile,
   original,
+  season,
+  light,
 }: {
   tile: Tile;
   original: boolean;
+  season: Season;
+  light: boolean;
 }) {
   if (tile.terrain === 'forest') {
     return (
@@ -321,12 +369,16 @@ const Details = memo(function Details({
           position={[-0.15, 0, -0.09]}
           pine={tile.x % 2 === 0}
           size={original ? 1 : 0.86}
+          season={season}
         />
-        <Tree
-          position={[0.26, 0, 0.17]}
-          pine={tile.x % 2 !== 0}
-          size={original ? 0.72 : 0.58}
-        />
+        {!light && (
+          <Tree
+            position={[0.26, 0, 0.17]}
+            pine={tile.x % 2 !== 0}
+            size={original ? 0.72 : 0.58}
+            season={season}
+          />
+        )}
       </>
     );
   }
@@ -464,30 +516,24 @@ function Rabbit() {
   );
 }
 
-function Growth({
-  animate,
-  children,
-}: {
-  animate: boolean;
-  children: ReactNode;
-}) {
+function Growth({ children }: { children: ReactNode }) {
   const ref = useRef<Group>(null);
   const elapsed = useRef(0);
   useFrame((state, delta) => {
-    if (!animate || !ref.current || elapsed.current >= 0.52) return;
+    if (!ref.current || elapsed.current >= 0.52) return;
     elapsed.current = Math.min(0.52, elapsed.current + Math.min(delta, 0.05));
     const progress = 1 - (1 - elapsed.current / 0.52) ** 3;
     ref.current.scale.setScalar(0.12 + 0.88 * progress);
     if (progress < 1) state.invalidate();
   });
   return (
-    <group ref={ref} scale={animate ? 0.12 : 1}>
+    <group ref={ref} scale={0.12}>
       {children}
     </group>
   );
 }
 
-function Rainfall({ position }: { position: Point }) {
+function Rainfall({ position, light }: { position: Point; light: boolean }) {
   const ref = useRef<Group>(null);
   const elapsed = useRef(0);
   useFrame((state, delta) => {
@@ -502,7 +548,7 @@ function Rainfall({ position }: { position: Point }) {
   });
   return (
     <group ref={ref} position={position}>
-      {Array.from({ length: 12 }, (_, i) => (
+      {Array.from({ length: light ? 6 : 12 }, (_, i) => (
         <mesh
           key={i}
           geometry={square}
@@ -513,6 +559,55 @@ function Rainfall({ position }: { position: Point }) {
       ))}
     </group>
   );
+}
+
+const ring = new RingGeometry(0.87, 1, 22);
+
+function Ripples({
+  points,
+  water,
+  complete,
+}: {
+  points: readonly Point[];
+  water: boolean;
+  complete: boolean;
+}) {
+  const ref = useRef<Group>(null);
+  const elapsed = useRef(0);
+  useFrame((state, delta) => {
+    if (!ref.current || elapsed.current >= 0.88) return;
+    elapsed.current += Math.min(delta, 0.05);
+    ref.current.children.forEach((item, index) => {
+      const age = elapsed.current - index * 0.09;
+      item.visible = age > 0 && age < 0.59;
+      item.scale.setScalar(0.12 + Math.max(0, age) * (complete ? 1.78 : 0.93));
+    });
+    if (elapsed.current < 0.88) state.invalidate();
+  });
+  return (
+    <group ref={ref}>
+      {points.map((point, index) => (
+        <mesh
+          key={index}
+          geometry={ring}
+          material={water ? paint.wetRing : paint.goldRing}
+          position={point}
+          rotation-x={-Math.PI / 2}
+          visible={false}
+        />
+      ))}
+    </group>
+  );
+}
+
+function usePageVisible() {
+  const [visible, setVisible] = useState(() => !document.hidden);
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', update);
+    return () => document.removeEventListener('visibilitychange', update);
+  }, []);
+  return visible;
 }
 
 function CameraAndContext({ onFailure }: { onFailure: () => void }) {
@@ -619,7 +714,7 @@ function Butterfly() {
   );
 }
 
-function Ground({
+const Ground = memo(function Ground({
   island,
   tile,
   original,
@@ -630,6 +725,8 @@ function Ground({
   links,
   growing,
   onSelect,
+  season,
+  light,
 }: {
   island: ReturnType<typeof buildLand>['land'][number];
   tile: Tile;
@@ -641,6 +738,8 @@ function Ground({
   links: readonly { tile: Tile; wet: boolean }[];
   growing: boolean;
   onSelect: IslandProps['onSelect'];
+  season: Season;
+  light: boolean;
 }) {
   const hover = useRef<Mesh>(null);
   const invalidate = useThree((state) => state.invalidate);
@@ -650,6 +749,9 @@ function Ground({
       : tile.terrain === 'meadow' && tile.moisture >= MEADOW_MOISTURE
         ? 'bloom'
         : tile.terrain;
+  const detail = (
+    <Details tile={tile} original={original} season={season} light={light} />
+  );
   return (
     <>
       <mesh
@@ -668,9 +770,6 @@ function Ground({
           onSelect?.(tile.id);
         }}
       />
-      {island.edges.map(({ geometry, material }) => (
-        <mesh key={geometry.id} geometry={geometry} material={material} />
-      ))}
       <group position={[tile.x - 2, 0, tile.z - 2]}>
         <mesh
           ref={hover}
@@ -698,13 +797,11 @@ function Ground({
             scale={[0.14, 0.105, 0.14]}
           />
         )}
-        <Growth key={tile.terrain} animate={growing}>
-          <Details tile={tile} original={original} />
-        </Growth>
+        {growing ? <Growth key={tile.terrain}>{detail}</Growth> : detail}
       </group>
     </>
   );
-}
+});
 
 export default function IslandScene({
   game,
@@ -714,55 +811,72 @@ export default function IslandScene({
   preview,
   effect,
   reducedMotion,
+  lowDetail,
   onSelect,
   onFailure,
 }: IslandProps & { onFailure: () => void }) {
   // The board footprint stays constant for the entire run, including undo and restart.
-  const { land, colors } = useMemo(
+  const { land, colors, cliff } = useMemo(
     () => buildLand(game.puzzle.tiles),
     [game.puzzle.tiles],
   );
   useEffect(
     () => () => {
-      for (const tile of land) {
-        tile.top.dispose();
-        for (const edge of tile.edges) edge.geometry.dispose();
-      }
+      for (const tile of land) tile.top.dispose();
+      cliff.dispose();
       for (const material of colors.values()) material.dispose();
     },
-    [land, colors],
+    [land, colors, cliff],
   );
-  const eventTile = game.tiles.find((tile) => tile.id === effect?.tileId);
+  const visible = usePageVisible();
+  const season = islandSeason(game.puzzle.id);
+  const tint = sceneTints[season];
+  const animated = reducedMotion ? undefined : effect;
+  const eventTile = game.tiles.find((tile) => tile.id === animated?.tileId);
   const rabbitTile = game.tiles.find((tile) => tile.id === game.rabbit);
-  const growing =
-    (effect?.tool === 'plant' || effect?.tool === 'meadow') && !reducedMotion;
-  const butterflyTiles = game.pollinators.slice(0, 3);
-  const neighbors = useMemo(
-    () =>
-      game.puzzle.tiles.map((tile) =>
-        game.puzzle.tiles.filter(
-          (neighbor) => channelTile(neighbor) && adjacent(tile, neighbor),
-        ),
-      ),
-    [game.puzzle.tiles],
+  const butterflies = game.pollinators.slice(0, lowDetail ? 1 : 3);
+  const wetIds = game.connectedWater.join('|');
+  const links = useMemo(() => {
+    const water = new Set(wetIds.split('|'));
+    return game.puzzle.tiles.map((tile) =>
+      game.puzzle.tiles
+        .filter((neighbor) => channelTile(neighbor) && adjacent(tile, neighbor))
+        .map((neighbor) => ({ tile: neighbor, wet: water.has(neighbor.id) })),
+    );
+  }, [game.puzzle.tiles, wetIds]);
+  const hasFlow = Boolean(
+    animated?.events.includes('water-flowed') || animated?.tool === 'rain',
   );
+  const ripplePoints: Point[] = animated
+    ? game.tiles
+        .filter(
+          (tile) =>
+            animated.changed.includes(tile.id) &&
+            (tile.id === animated.tileId ||
+              game.connectedWater.includes(tile.id) ||
+              animated.complete),
+        )
+        .slice(0, lowDetail ? 2 : 4)
+        .map(({ x, z }) => [x - 2, 0.075, z - 2])
+    : [];
   return (
     <Canvas
       className="world-canvas"
       orthographic
-      frameloop="demand"
-      dpr={[1, 1.5]}
-      gl={{ alpha: true, antialias: true }}
+      frameloop={visible ? 'demand' : 'never'}
+      dpr={lowDetail ? 1 : [1, 1.5]}
+      gl={{ alpha: true, antialias: !lowDetail }}
       camera={{ near: 0.1, far: 60 }}
     >
       <CameraAndContext onFailure={onFailure} />
-      <hemisphereLight args={['#fff2cf', '#b0b6a4', 2.1]} />
+      <hemisphereLight args={[tint.sky, tint.soil, 1.68]} />
       <directionalLight
         position={[-4, 8, 4]}
-        intensity={2.15}
-        color="#fff1d5"
+        intensity={2.05}
+        color={tint.sun}
       />
       <group dispose={null}>
+        <mesh geometry={cliff} material={paint.cliff} />
         <mesh
           geometry={disc}
           material={paint.baseShadow}
@@ -780,33 +894,55 @@ export default function IslandScene({
             highlighted={tile.id === suggested || preview.includes(tile.id)}
             marked={marked.includes(tile.id)}
             wet={game.connectedWater.includes(tile.id)}
-            links={neighbors[i].map((neighbor) => ({
-              tile: neighbor,
-              wet: game.connectedWater.includes(neighbor.id),
-            }))}
-            growing={growing && tile.id === eventTile?.id}
+            links={links[i]}
+            growing={Boolean(
+              animated &&
+              eventTile?.id === tile.id &&
+              (animated.tool === 'plant' || animated.tool === 'meadow'),
+            )}
+            season={season}
+            light={lowDetail}
             onSelect={onSelect}
           />
         ))}
         {game.tiles
-          .filter(({ id }) => butterflyTiles.includes(id))
+          .filter(({ id }) => butterflies.includes(id))
           .map((tile) => (
             <group key={tile.id} position={[tile.x - 2, 0, tile.z - 2]}>
-              <Growth animate={!reducedMotion}>
+              {animated?.events.includes('pollinators-arrived') ? (
+                <Growth>
+                  <Butterfly />
+                </Growth>
+              ) : (
                 <Butterfly />
-              </Growth>
+              )}
             </group>
           ))}
         {rabbitTile && (
           <group position={[rabbitTile.x - 2, 0.02, rabbitTile.z - 2]}>
-            <Growth animate={!reducedMotion}>
+            {animated?.events.includes('rabbit-arrived') ? (
+              <Growth>
+                <Rabbit />
+              </Growth>
+            ) : (
               <Rabbit />
-            </Growth>
+            )}
           </group>
         )}
-        {!reducedMotion && effect?.tool === 'rain' && eventTile && (
+        {animated &&
+          ripplePoints.length > 0 &&
+          (hasFlow || animated.complete) && (
+            <Ripples
+              key={`wave-${animated.id}`}
+              points={ripplePoints}
+              water={!animated.complete}
+              complete={animated.complete}
+            />
+          )}
+        {animated?.tool === 'rain' && eventTile && (
           <Rainfall
-            key={effect.id}
+            key={animated.id}
+            light={lowDetail}
             position={[eventTile.x - 2, 0, eventTile.z - 2]}
           />
         )}

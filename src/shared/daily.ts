@@ -57,6 +57,7 @@ export interface RunInput {
 
 export interface PublishedIsland {
   id: string;
+  puzzleId: string;
   result: ResultSummary;
   preview: string;
   canReplay: boolean;

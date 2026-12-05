@@ -7,7 +7,7 @@ import type {
   PublishedIsland,
 } from '../../shared/daily.ts';
 import { replay } from '../../shared/engine/rules.ts';
-import type { Game } from '../../shared/engine/rules.ts';
+import { postcardCells } from '../../shared/postcard.ts';
 import { challengeFor, currentChallenge } from './calendar.ts';
 import {
   latestFirst,
@@ -31,27 +31,6 @@ interface IslandRecord {
 const islandKey = (id: string) => `pp:v1:island:${id}`;
 const weekKey = (week: string) => `pp:v1:archipelago:${week}`;
 const dayKey = (day: string) => `pp:v1:shared-by-day:${day}`;
-
-function postcard(game: Game): string {
-  const ground = {
-    grass: 'g',
-    dry: 'd',
-    forest: 'f',
-    meadow: 'm',
-    water: 'w',
-    rock: 'r',
-    bed: 'c',
-    river: 'c',
-    basin: 'b',
-  };
-  const cells = Array<string>(25).fill('.');
-  for (const tile of game.tiles) {
-    cells[tile.z * 5 + tile.x] = game.connectedWater.includes(tile.id)
-      ? 'w'
-      : ground[tile.terrain];
-  }
-  return cells.join('');
-}
 
 export async function contribute(
   store: Store,
@@ -90,7 +69,7 @@ export async function contribute(
     puzzleId: challenge.puzzle.id,
     ruleset: challenge.puzzle.ruleset,
     play: { actions: play.actions, result: play.result },
-    preview: postcard(game),
+    preview: postcardCells(game),
   };
   for (let retry = 0; retry < 4; retry++) {
     const outcome = await attempt(store, [key], async () => {
@@ -169,6 +148,7 @@ export async function archipelago(
     next: index.length > PAGE_SIZE ? offset + PAGE_SIZE : null,
     islands: islands.map((island): PublishedIsland => ({
       id: island.id,
+      puzzleId: island.puzzleId,
       result: island.play.result!,
       preview: solved.has(island.day) ? island.preview : '',
       canReplay: solved.has(island.day),

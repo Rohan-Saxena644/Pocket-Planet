@@ -11,6 +11,10 @@ import { IslandArchive } from './IslandArchive.tsx';
 import { DailyResult, promptRedditLogin } from './DailyResult.tsx';
 import { useDailyRun } from './useDailyRun.ts';
 import { request } from './api.ts';
+import { usePresentation } from './presentation.tsx';
+import { forgottenSpring } from '../shared/puzzles/forgotten-spring.ts';
+import { Postcard } from './scene/Postcard.tsx';
+import { postcardCells } from '../shared/postcard.ts';
 import './styles.css';
 
 const local = import.meta.env.MODE === 'local-game';
@@ -73,6 +77,10 @@ function GameEntry() {
   return (
     <main className="loading">
       <Wordmark />
+      <Postcard
+        className="loading-postcard"
+        cells={postcardCells(start(forgottenSpring))}
+      />
       <p role="status">
         {error ? 'The island could not be loaded.' : 'Opening today’s island…'}
       </p>
@@ -106,9 +114,22 @@ function GameSession({
   const [compareToday, setCompareToday] = useState(false);
   const [practiceRuns, setPracticeRuns] = useState<Record<string, Game>>({});
   const [practiceId, setPracticeId] = useState(puzzleCatalog[0].id);
+  const [practiceEpoch, setPracticeEpoch] = useState(0);
+  const presentation = usePresentation();
   const [loginError, setLoginError] = useState(false);
   const daily = useDailyRun(initial);
   const { challenge } = initial;
+
+  function openTutorial() {
+    setPracticeRuns((runs) => ({
+      ...runs,
+      [forgottenSpring.id]: start(forgottenSpring),
+    }));
+    setPracticeId(forgottenSpring.id);
+    setPracticeEpoch((count) => count + 1);
+    setMode('practice');
+  }
+
   const navigation = (
     <nav className="app-nav" aria-label="Island navigation">
       {modes.map(([item, label]) => (
@@ -135,6 +156,8 @@ function GameSession({
         online={!local}
         signedIn={Boolean(daily.player)}
         navigation={navigation}
+        presentation={presentation}
+        onTutorial={openTutorial}
       />
     );
   }
@@ -144,10 +167,12 @@ function GameSession({
       puzzleCatalog.find(({ id }) => id === practiceId) ?? puzzleCatalog[0];
     return (
       <Restoration
-        key={`practice:${practiceId}`}
+        key={`practice:${practiceId}:${practiceEpoch}`}
         game={practiceRuns[practiceId] ?? start(puzzle)}
         label="Practice island"
         navigation={navigation}
+        presentation={presentation}
+        onTutorial={openTutorial}
         onChange={(next) =>
           setPracticeRuns((runs) => ({ ...runs, [practiceId]: next }))
         }
@@ -181,6 +206,8 @@ function GameSession({
           : `Daily island #${String(challenge.number).padStart(3, '0')} · ${challenge.day} UTC`
       }
       navigation={navigation}
+      presentation={presentation}
+      onTutorial={openTutorial}
       onChange={daily.save}
       locked={daily.locked}
       sealed={Boolean(result)}

@@ -295,6 +295,8 @@ describe('community archipelago', () => {
     expect(page.islands[0]).toMatchObject({ id: ids[0], canReplay: true });
     expect(JSON.stringify(page)).not.toContain(alice);
     expect(page.islands[0].preview).toHaveLength(25);
+    expect(page.islands[0].preview[2]).toBe('a');
+    expect(page.islands[0].preview[7]).toBe('w');
   });
 
   it('locks both preview and replay until the viewer has their own verified solve', async () => {

@@ -15,6 +15,12 @@ import { IslandViewport } from './scene/IslandViewport.tsx';
 import { moistureNames, tileCoordinate, tileLabel } from './scene/MapBoard.tsx';
 import type { IslandProps } from './scene/types.ts';
 
+import type { Presentation } from './presentation.tsx';
+import { Settings } from './presentation.tsx';
+import { Postcard } from './scene/Postcard.tsx';
+import { islandSeason } from './scene/appearance.ts';
+import { postcardCells } from '../shared/postcard.ts';
+
 const tools = {
   rain: {
     label: 'Rain',
@@ -82,6 +88,8 @@ interface Props {
   game: Game;
   label: string;
   navigation: ReactNode;
+  presentation: Presentation;
+  onTutorial?: () => void;
   locked?: boolean;
   sealed?: boolean;
   notice?: ReactNode;
@@ -95,6 +103,8 @@ export function Restoration({
   game,
   label,
   navigation,
+  presentation,
+  onTutorial,
   locked,
   sealed,
   notice,
@@ -163,12 +173,42 @@ export function Restoration({
   const suggested =
     guide && puzzle.ruleset === 1 && !game.history.length
       ? puzzle.seedbeds[0]
+      : guide && !game.history.length && puzzle.id === 'willow-run'
+        ? puzzle.tiles.find(({ terrain }) => terrain === 'bed')?.id
+        : undefined;
+
+  const replayEffect = useMemo(() => {
+    if (replayStep === undefined || replayStep === 0 || !steps || !replayAction)
+      return undefined;
+    const change = apply(steps[replayStep - 1], replayAction);
+    return change.ok
+      ? {
+          ...replayAction,
+          id: replayStep,
+          changed: change.changed,
+          events: change.events,
+          complete: change.state.status === 'won',
+        }
       : undefined;
+  }, [replayAction, replayStep, steps]);
 
   function commit() {
     if (locked || !tile || !preview?.ok) return;
     onChange(preview.state);
-    setEffect({ id: ++effectId.current, tileId: tile.id, tool });
+    const won = preview.state.status === 'won';
+    const objectiveReached = preview.state.goals.some(
+      ({ value, target }, index) =>
+        value >= target && game.goals[index].value < target,
+    );
+    setEffect({
+      id: ++effectId.current,
+      tileId: tile.id,
+      tool,
+      changed: preview.changed,
+      events: preview.events,
+      complete: won,
+    });
+    presentation.cue(won ? 'win' : objectiveReached ? 'goal' : tool);
     setFeedback(preview.message);
     if (
       puzzle.ruleset === 1 &&
@@ -212,7 +252,9 @@ export function Restoration({
       ? rainStep
         ? 'Open the wildflower beds with Rain. One shower can reach two beds that share an edge.'
         : 'Plant beside the existing woodland to extend it. Trees need moist soil, so use Rain on bare patches first.'
-      : puzzle.guide;
+      : !game.history.length && puzzle.id === 'willow-run'
+        ? 'Start with River. Trace the dry channel from the blue spring to the marked basin.'
+        : puzzle.guide;
   const previewGoals = preview?.ok
     ? preview.state.goals.filter(
         (goal, i) =>
@@ -225,6 +267,7 @@ export function Restoration({
       <header className="game-header">
         <Wordmark />
         <div className="game-switches">
+          <Settings presentation={presentation} onTutorial={onTutorial} />
           {!replaying && game.status === 'playing' && (
             <button
               className="guide-button"
@@ -251,16 +294,21 @@ export function Restoration({
           </div>
           <IslandViewport
             game={shown}
-            onSelect={replaying ? undefined : select}
-            selected={replayAction ? replayAction.tileId : selected}
+            onSelect={
+              !replaying && game.status === 'playing' ? select : undefined
+            }
+            selected={
+              replayAction
+                ? replayAction.tileId
+                : game.status === 'playing'
+                  ? selected
+                  : undefined
+            }
             suggested={suggested}
             marked={marked}
             preview={preview?.ok ? preview.changed : []}
-            effect={
-              replayStep === undefined
-                ? effect
-                : replayAction && { ...replayAction, id: replayStep }
-            }
+            effect={replaying ? replayEffect : effect}
+            lowDetail={presentation.lowDetail}
             reducedMotion={reducedMotion}
           />
         </div>
@@ -339,7 +387,7 @@ export function Restoration({
                 </div>
               )}
               {game.status === 'won' ? (
-                <div className="result" role="status">
+                <div className="result restored-result" role="status">
                   <Icon
                     name={
                       game.rabbit
@@ -351,6 +399,15 @@ export function Restoration({
                     size={35}
                   />
                   <h3>{game.grade}</h3>
+                  <figure
+                    className="restored-print"
+                    aria-label="Postcard of the restored island"
+                  >
+                    <Postcard
+                      cells={postcardCells(game)}
+                      season={islandSeason(puzzle.id)}
+                    />
+                  </figure>
                   <p>
                     Island restored in {game.history.length} of {puzzle.moves}{' '}
                     moves.
@@ -412,10 +469,14 @@ export function Restoration({
                     ))}
                   </div>
                   <div className="tile-inspector">
-                    <div className="tile-title">
+                    <div className="tile-title" id="placement-title">
                       {tile ? tileLabel(tile, shown) : tools[tool].detail}
                     </div>
-                    <div className="preview-copy" aria-live="polite">
+                    <div
+                      className="preview-copy"
+                      id="placement-preview"
+                      aria-live="polite"
+                    >
                       {tile && preview ? (
                         <>
                           {isSoil(tile) && `${moistureNames[tile.moisture]} · `}
@@ -440,6 +501,7 @@ export function Restoration({
                     className="apply"
                     type="button"
                     disabled={locked || !preview?.ok}
+                    aria-describedby="placement-title placement-preview"
                     onClick={commit}
                   >
                     <span>{tools[tool].commit}</span>

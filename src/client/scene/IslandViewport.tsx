@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import MapBoard from './MapBoard.tsx';
 import type { IslandProps } from './types.ts';
 import { Icon } from '../icons.tsx';
+import { islandSeason } from './appearance.ts';
 
 const IslandScene = lazy(() => import('./IslandScene.tsx'));
 
@@ -30,10 +31,17 @@ export function IslandViewport(props: IslandProps) {
   const onFailure = useCallback(() => setFailed(true), []);
   const map = <MapBoard {...props} />;
   const showMap = useMap || failed;
+  const restored = props.game.status === 'won';
   return (
-    <section className="viewport" aria-label="Interactive island">
+    <section
+      className={`viewport${restored ? ' island-restored' : ''}`}
+      data-season={islandSeason(props.game.puzzle.id)}
+      aria-label="Interactive island"
+    >
+      <div className="viewport-light" aria-hidden="true" />
       <div className="viewport-caption">
-        <span className="weather-dot" /> Island survey
+        <span className="weather-dot" />{' '}
+        {restored ? 'Restored island' : 'Island survey'}
       </div>
       {!failed && (
         <button
@@ -51,17 +59,21 @@ export function IslandViewport(props: IslandProps) {
         ) : (
           <SceneBoundary fallback={map} onFailure={onFailure}>
             <Suspense fallback={map}>
-              <IslandScene {...props} onFailure={onFailure} />
+              <IslandScene
+                key={props.lowDetail ? 'light' : 'full'}
+                {...props}
+                onFailure={onFailure}
+              />
             </Suspense>
           </SceneBoundary>
         )}
       </div>
-      {failed && (
-        <p className="fallback-note">3D unavailable · field map active</p>
+      {failed && <p className="fallback-note">Field map · 2D view</p>}
+      {props.game.status === 'playing' && (
+        <div className="viewport-foot">
+          {props.onSelect ? 'Select a patch to inspect it' : 'Replay view'}
+        </div>
       )}
-      <div className="viewport-foot">
-        {props.onSelect ? 'Select a patch to inspect it' : 'Replay view'}
-      </div>
     </section>
   );
 }

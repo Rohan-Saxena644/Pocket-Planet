@@ -4,7 +4,8 @@ import { createRoot } from 'react-dom/client';
 import { featuredPuzzle } from '../shared/puzzles/catalog.ts';
 import { start } from '../shared/engine/rules.ts';
 import { Icon, Wordmark } from './icons.tsx';
-import MapBoard from './scene/MapBoard.tsx';
+import { Postcard } from './scene/Postcard.tsx';
+import { postcardCells } from '../shared/postcard.ts';
 import './styles.css';
 
 function Splash() {
@@ -12,18 +13,10 @@ function Splash() {
   return (
     <main className="splash">
       <Wordmark />
-      <div className="splash-art" aria-hidden="true" inert>
-        <MapBoard
-          game={start(featuredPuzzle)}
-          onSelect={undefined}
-          selected={undefined}
-          suggested={undefined}
-          marked={[]}
-          preview={[]}
-          effect={undefined}
-          reducedMotion
-        />
-      </div>
+      <Postcard
+        className="splash-postcard"
+        cells={postcardCells(start(featuredPuzzle))}
+      />
       <h1>Restore today’s island</h1>
       <p>A little world. A little time. A million possibilities.</p>
       <button

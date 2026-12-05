@@ -1,4 +1,13 @@
-import type { Game, Tool } from '../../shared/engine/rules.ts';
+import type { Game, IslandEvent, Tool } from '../../shared/engine/rules.ts';
+
+export interface IslandEffect {
+  id: number;
+  tool: Tool;
+  tileId: string;
+  changed: readonly string[];
+  events: readonly IslandEvent[];
+  complete: boolean;
+}
 
 export interface IslandProps {
   game: Game;
@@ -6,7 +15,8 @@ export interface IslandProps {
   suggested: string | undefined;
   marked: readonly string[];
   preview: readonly string[];
-  effect: { id: number; tool: Tool; tileId: string } | undefined;
+  effect: IslandEffect | undefined;
+  lowDetail: boolean;
   reducedMotion: boolean;
   onSelect: ((tileId: string) => void) | undefined;
 }

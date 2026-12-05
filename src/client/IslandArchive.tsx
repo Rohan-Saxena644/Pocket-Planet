@@ -13,6 +13,11 @@ import { request } from './api.ts';
 import { Icon, Wordmark } from './icons.tsx';
 import { Restoration } from './Restoration.tsx';
 import { promptRedditLogin } from './DailyResult.tsx';
+import { Settings } from './presentation.tsx';
+import type { Presentation } from './presentation.tsx';
+import { Postcard } from './scene/Postcard.tsx';
+import { islandSeason } from './scene/appearance.ts';
+import type { Season } from './scene/appearance.ts';
 
 interface Props {
   community: boolean;
@@ -20,6 +25,8 @@ interface Props {
   online: boolean;
   signedIn: boolean;
   navigation: ReactNode;
+  presentation: Presentation;
+  onTutorial: () => void;
 }
 
 export function IslandArchive({
@@ -28,6 +35,8 @@ export function IslandArchive({
   online,
   signedIn,
   navigation,
+  presentation,
+  onTutorial,
 }: Props) {
   const enabled = online && (community || signedIn);
   const [offset, setOffset] = useState(0);
@@ -104,6 +113,8 @@ export function IslandArchive({
     return (
       <Restoration
         game={board}
+        presentation={presentation}
+        onTutorial={onTutorial}
         label={`${community ? 'Community island' : 'My island'} · ${opened.challenge.day} UTC`}
         navigation={
           <>
@@ -129,6 +140,7 @@ export function IslandArchive({
     <main className="game-shell">
       <header className="game-header">
         <Wordmark />
+        <Settings presentation={presentation} onTutorial={onTutorial} />
       </header>
       {navigation}
       <section className="archive-view" aria-labelledby="archive-title">
@@ -228,7 +240,10 @@ export function IslandArchive({
                       className="postcard"
                       key={shared?.id ?? summary.day}
                     >
-                      <MiniIsland cells={shared?.preview} />
+                      <MiniIsland
+                        cells={shared?.preview}
+                        season={shared && islandSeason(shared.puzzleId)}
+                      />
                       <div className="postcard-caption">
                         <p className="kicker">{summary.day} UTC</p>
                         <h2>{summary.title}</h2>
@@ -324,7 +339,7 @@ export function IslandArchive({
   );
 }
 
-function MiniIsland({ cells }: { cells?: string }) {
+function MiniIsland({ cells, season }: { cells?: string; season?: Season }) {
   if (!cells)
     return (
       <div className="little-island sealed-island" aria-hidden="true">
@@ -332,12 +347,8 @@ function MiniIsland({ cells }: { cells?: string }) {
       </div>
     );
   return (
-    <div className="little-island" aria-hidden="true">
-      <div className="little-board">
-        {[...cells].map((cell, index) => (
-          <span key={index} data-ground={cell} />
-        ))}
-      </div>
+    <div className="little-island">
+      <Postcard cells={cells} season={season} />
     </div>
   );
 }

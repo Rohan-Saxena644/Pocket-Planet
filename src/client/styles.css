@@ -86,7 +86,7 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
   gap: clamp(18px, 3.3vw, 44px);
-  align-items: end;
+  align-items: start;
   padding-top: clamp(21px, 4vw, 42px);
 }
 .island-heading {
@@ -489,19 +489,6 @@ h1 {
   width: fit-content;
   padding-inline: 17px;
 }
-.splash-art {
-  width: min(68vw, 230px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 48% 52% 44% 56%;
-  background-color: #e4ebdb;
-}
-.splash-art .map-board {
-  width: 77%;
-  transform: rotate(-12deg) skew(3deg);
-}
-
 @media (max-width: 790px) {
   .game-shell {
     max-width: 600px;
@@ -653,7 +640,7 @@ h1 {
 }
 @media (max-width: 790px) {
   .viewport {
-    height: clamp(256px, 35dvh, 326px);
+    height: clamp(284px, 35dvh, 326px);
   }
 }
 @media (max-width: 440px) {
@@ -843,39 +830,6 @@ h1 {
 .sealed-island {
   background: #e6ece3;
 }
-.little-board {
-  width: 78px;
-  aspect-ratio: 1;
-  display: grid;
-  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
-  transform: rotate(-9deg) skew(4deg);
-  filter: drop-shadow(3px 5px #627b6245);
-}
-.little-board span {
-  border-radius: 3px;
-}
-.little-board [data-ground='g'] {
-  background: #a1bc7d;
-}
-.little-board [data-ground='f'] {
-  background: #4d8662;
-}
-.little-board [data-ground='m'] {
-  background: #d2b85f;
-}
-.little-board [data-ground='d'],
-.little-board [data-ground='b'] {
-  background: #cfa877;
-}
-.little-board [data-ground='c'] {
-  background: #a99478;
-}
-.little-board [data-ground='w'] {
-  background: #6aacae;
-}
-.little-board [data-ground='r'] {
-  background: #aeb2a0;
-}
 .postcard-caption {
   padding: 11px 13px 13px;
 }
@@ -914,4 +868,274 @@ h1 {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* The sky and paper colors are shared with the illustrated postcard. */
+[data-season='spring'] {
+  --sky-paper: #dfe9dc;
+  --sun-paper: #f5e5b7;
+}
+[data-season='golden'] {
+  --sky-paper: #ede8ce;
+  --sun-paper: #f7d99a;
+}
+[data-season='mist'] {
+  --sky-paper: #dce9e7;
+  --sun-paper: #f3eed5;
+}
+
+.viewport {
+  background-color: var(--sky-paper, #dfe9dc);
+  background-image: radial-gradient(#6689764d 0.65px, transparent 0.86px);
+  transition:
+    border-color 350ms ease,
+    background-color 500ms ease;
+}
+.viewport.island-restored {
+  border-color: #bca86b;
+  background-color: #e9edd3;
+}
+.viewport-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 53% 86%, #5b7b6c32 0%, transparent 53%),
+    radial-gradient(
+      circle at 78% 24%,
+      #fff4c28f 0%,
+      #fff4c223 12%,
+      transparent 29%
+    );
+}
+.viewport-light::before,
+.viewport-light::after {
+  content: '';
+  position: absolute;
+  border-radius: 26px 37px 19px 31px;
+  background: #f8f6e5b3;
+  width: 55px;
+  height: 9px;
+  transform: rotate(-6deg);
+}
+.viewport-light::before {
+  top: 23%;
+  left: 13%;
+  box-shadow: 10px -4px 0 -2px #f8f6e5c0;
+}
+.viewport-light::after {
+  top: 37%;
+  right: 10%;
+  width: 43px;
+  opacity: 0.67;
+}
+.viewport-caption {
+  background: #f9faedc4;
+}
+.viewport.island-restored .weather-dot {
+  background: #a88942;
+}
+.board-stage {
+  container-type: size;
+}
+.board-stage .map-board {
+  width: min(77%, calc(100cqh - 25px), 300px);
+}
+.map-board {
+  filter: drop-shadow(5px 9px 0 #4f6d5640);
+}
+.map-tile {
+  isolation: isolate;
+}
+.map-tile svg {
+  position: relative;
+  z-index: 1;
+}
+.map-target {
+  z-index: 2;
+}
+.patch-reaction {
+  z-index: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 7%;
+  border: 2px solid #fdf1bd;
+  border-radius: inherit;
+  animation: patch-bloom 620ms ease-out both;
+}
+.reaction-rain,
+.reaction-river {
+  border-color: #d9f7ee;
+}
+@keyframes patch-bloom {
+  from {
+    transform: scale(0.73);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.13);
+    opacity: 0;
+  }
+}
+.game-settings {
+  position: relative;
+  z-index: 4;
+}
+.game-settings summary {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  list-style: none;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.game-settings summary::-webkit-details-marker {
+  display: none;
+}
+.game-settings summary:hover,
+.game-settings[open] summary {
+  background: #e7ecdc;
+}
+.game-settings summary:focus-visible {
+  outline: 2px solid #855520;
+  outline-offset: 2px;
+}
+.settings-panel {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: 48px;
+  min-width: 171px;
+  border-radius: 11px;
+  border: 1px solid #cbd4bf;
+  padding: 5px;
+  color: var(--green);
+  background: #fbf8eb;
+  box-shadow: 0 8px 24px #33483524;
+}
+.settings-panel button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.settings-panel button:hover,
+.settings-panel button[aria-pressed='true'] {
+  background: #e5edda;
+}
+.settings-panel button:disabled {
+  color: #6c7769;
+}
+.island-postcard {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.postcard-sky {
+  fill: var(--sky-paper, #dfe9dc);
+}
+.postcard-sun {
+  fill: var(--sun-paper, #f5e5b7);
+}
+.loading-postcard,
+.splash-postcard {
+  width: min(84vw, 370px);
+  border: 1px solid #c7d4c6;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px #384c3a18;
+}
+.loading-postcard {
+  width: min(68vw, 235px);
+}
+.splash {
+  gap: 12px;
+}
+.splash h1 {
+  max-width: 13ch;
+}
+.splash p {
+  font-size: clamp(0.8rem, 3.5vw, 1rem);
+}
+.restored-result {
+  border-color: #cac28c;
+  background: #f0f0d9;
+  padding: 13px;
+}
+.restored-result > svg {
+  color: #4e6b4a;
+}
+.restored-print {
+  margin: 9px 0 10px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #fff9e8;
+  box-shadow: 0 3px 9px #4d543528;
+  animation: postcard-reveal 430ms ease-out both;
+}
+.restored-print .island-postcard {
+  max-height: 148px;
+}
+.little-island .island-postcard {
+  width: 100%;
+  max-height: 154px;
+}
+@keyframes postcard-reveal {
+  from {
+    transform: translateY(8px);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 790px) {
+  .board-stage {
+    inset-block: 29px 24px;
+  }
+  .board-stage .map-board {
+    width: min(77%, calc(100cqh - 3px), 232px);
+  }
+  .game-switches {
+    gap: 2px;
+  }
+  .move-track {
+    margin-block: 8px 6px;
+  }
+  .goals {
+    margin-bottom: 9px;
+  }
+  .goals li {
+    min-height: 36px;
+  }
+  .tile-inspector {
+    min-height: 58px;
+  }
+  .restored-print .island-postcard {
+    max-height: 136px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .patch-reaction,
+  .restored-print {
+    animation: none;
+  }
+}
+
+@media (min-width: 791px) {
+  .journal {
+    margin-top: clamp(46px, 6.3vw, 78px);
+  }
 }
