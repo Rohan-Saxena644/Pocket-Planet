@@ -8,3 +8,6 @@ coverage/
 *.local
 .DS_Store
 pocket-planet-phase-*.bundle
+demo/assets/footage/
+demo/output/
+demo/.pocket-planet-edit.*
