@@ -90,6 +90,26 @@ describe('UTC daily rotation', () => {
     expect(weekOf(FIRST_DAY)).toBe('2026-11-30');
     expect(weekOf(offsetDay(FIRST_DAY, 2))).toBe('2026-12-07');
   });
+
+  it('has a distinct solvable puzzle on every UTC date touched by judging', () => {
+    const opens = Date.parse('2026-12-09T00:00:00-08:00');
+    const closes = Date.parse('2026-12-16T18:00:00-08:00');
+    const firstDay = currentChallenge(opens).day;
+    const lastDay = currentChallenge(closes).day;
+    expect(firstDay).toBe('2026-12-09');
+    expect(lastDay).toBe('2026-12-17');
+    expect(currentChallenge(nextMidnight(closes) - 1).day).toBe(lastDay);
+    expect(currentChallenge(nextMidnight(closes)).day).toBe('2026-12-18');
+    const ids = new Set<string>();
+    for (let day = firstDay; day <= lastDay; day = offsetDay(day, 1)) {
+      const { puzzle } = currentChallenge(Date.parse(`${day}T00:00:00Z`));
+      const actions = witnesses[puzzle.id];
+      expect(actions.length, day).toBeLessThanOrEqual(puzzle.moves);
+      expect(replay(puzzle, actions)?.status, day).toBe('won');
+      ids.add(puzzle.id);
+    }
+    expect(ids.size).toBe(9);
+  });
 });
 
 describe('daily progress and verification', () => {

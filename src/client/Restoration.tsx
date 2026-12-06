@@ -211,6 +211,7 @@ export function Restoration({
     });
     presentation.cue(won ? 'win' : objectiveReached ? 'goal' : tool);
     setFeedback(preview.message);
+    select(undefined);
     if (
       puzzle.ruleset === 1 &&
       !game.history.length &&
@@ -218,7 +219,6 @@ export function Restoration({
       preview.state.goals[0].value >= preview.state.goals[0].target
     ) {
       setTool('plant');
-      select(undefined);
     }
   }
 
@@ -226,12 +226,12 @@ export function Restoration({
     if (locked || sealed) return;
     onChange(reset ? start(puzzle) : undo(game));
     setEffect(undefined);
+    select(undefined);
     setFeedback(
       reset ? 'The island is ready for another try.' : 'Previous move undone.',
     );
     if (reset) {
       setTool(options[0]);
-      select(undefined);
     }
   }
 
@@ -489,7 +489,7 @@ export function Restoration({
                           {describePreview(preview)}
                         </>
                       ) : (
-                        'Choose a patch to preview your move.'
+                        feedback || 'Choose a patch to preview your move.'
                       )}
                       {previewGoals.length > 0 && (
                         <p className="goal-preview">
@@ -546,9 +546,11 @@ export function Restoration({
               )}
               {completion}
               {notice}
-              <p className="feedback" aria-live="polite">
-                {feedback}
-              </p>
+              {game.status !== 'playing' && feedback && (
+                <p className="feedback" aria-live="polite">
+                  {feedback}
+                </p>
+              )}
             </>
           )}
         </aside>
