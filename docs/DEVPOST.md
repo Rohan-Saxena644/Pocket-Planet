@@ -2,7 +2,7 @@
 
 **A little world. A little time. A million possibilities.**
 
-Restore a miniature ecosystem in a few moves, then add your island to an archipelago built by your subreddit.
+Repair rivers, grow habitats, and turn a tiny island into a postcard your subreddit can add to its shared archipelago.
 
 ## Inspiration
 
@@ -10,7 +10,7 @@ I wanted a daily puzzle where the reward is something you made. A tiny island is
 
 ## What it does
 
-Pocket Planet is a daily ecosystem puzzle for Reddit Interactive Posts. Each UTC day brings one island, a few restoration goals, and a move budget. Use Rain, Plant, River, and Meadow to bring the island back to life. Preview a move or undo it while you’re experimenting. Completing the island reveals a downloadable illustrated postcard and a replay of your restoration.
+Pocket Planet is a daily ecosystem puzzle for Reddit Interactive Posts. At midnight UTC, everyone gets the same island, restoration goals, and move budget. Repair a channel to water the land beside it, then grow the woodland and meadows that attract wildlife. Each turn tells you what changed, and you can preview and undo moves while experimenting. A finished island becomes a downloadable illustrated postcard with a replay of your restoration.
 
 Signed-in players can resume the current puzzle, collect verified islands, and build a daily streak. After solving, they can choose to add their island to the subreddit’s Community Archipelago. The weekly collection shows how many islands the subreddit has shared and lets players compare different approaches to the same starting board. The final layout and replay stay hidden until you solve the same daily puzzle yourself. Share result gives you a short summary that keeps your actual moves a surprise.
 
@@ -22,7 +22,7 @@ A shared TypeScript engine resolves water along connected channels, then updates
 
 ## Challenges we ran into
 
-We needed predictable tile selection on an irregular floating island. We separated the surfaces used for selection from the trees, rocks, and other decorative meshes. We also had to make the ecosystem readable in a few turns. Showing exactly which patches respond to Rain and which channels have a source made the preview part of the puzzle.
+We needed predictable tile selection on an irregular floating island. We separated the surfaces used for selection from the trees, rocks, and other decorative meshes. In local playtesting, a successfully repaired channel immediately showed an invalid placement because the inspector was still targeting it. The inspector now clears the target and tells the player what changed, such as spring water reaching the channel.
 
 Concurrent saves and share retries created another constraint. The game stores one verified result and one optional contribution per account and date. Local tests exercised collisions between those requests. The final in-Reddit check remains pending.
 

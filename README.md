@@ -16,7 +16,7 @@ Screenshots from a local browser. The playable Reddit post and app listing are p
 
 ## How to play
 
-1. Choose a tool available on the island, select a patch, and read the preview before committing.
+1. Choose a tool available on the island, select a patch, and read the preview before committing. The inspector then describes what changed.
 2. Use **Rain** to moisten a patch and its edge neighbors, **Plant** to extend the woodland, **River** to reconnect marked dry channels, and **Meadow** to sow wildflowers on moist soil.
 3. Finish the objectives before the move budget runs out. Experiment with **Undo** and **Restart**. After restoring an island, replay your moves or download its illustrated SVG postcard.
 4. Use **Field map** for a lightweight 2D view. Use the arrow keys to move between patches and Enter to select. The game switches to the map if WebGL fails.

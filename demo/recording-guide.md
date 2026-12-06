@@ -21,6 +21,10 @@ Save raw takes under `demo/assets/footage/` or pass a different footage director
 
 For a judge-facing screenshot, capture the actual awarded result and an archipelago containing consensual contributions after the live check. The repository’s local screenshots are labeled as development views.
 
+## Thumbnail and gallery
+
+Save a 16:9 still from the actual 3D completion take. Use a frame where the restored island fills the composition and flowing water, greenery, and the Pocket Planet wordmark are visible. Crop browser chrome and check legibility at thumbnail size. For the Devpost gallery, choose the live untouched island, one consequential turn with the objectives in frame, the completed postcard, and the real archipelago. Keep the genuine empty state if the gallery has no contributions yet.
+
 ## Render
 
 The script uses `ffmpeg` and `ffprobe` with the libx264 encoder and the libass subtitles filter. If those tools are unavailable on Linux Mint, install the distro package from your own terminal.

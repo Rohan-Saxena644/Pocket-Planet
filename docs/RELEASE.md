@@ -7,6 +7,7 @@ The submission closes **December 8, 2026 at 6:00 PM PST** (**December 9 at 7:30 
 From the project root in a network-enabled terminal:
 
 ```sh
+node --version
 npm install
 npm run lint
 npm run format:check
@@ -37,9 +38,11 @@ In the authorized test subreddit, use its moderator menu and choose **Create a P
 ## Verify the playable post
 
 - Desktop and a physical mobile browser open the same UTC challenge, with usable touch targets and visible objectives.
+- Give a fresh player ten seconds to find the objective and move budget. Ask them to preview and commit an action, explain the effect, and identify when another daily island is available. Check that a successful move displays its outcome beside the tool and that tapping the next patch brings its preview back.
 - As player A, make a move and reopen to confirm save and resume. Solve the daily puzzle and verify the result, rank, collection, and replay. Download and open the SVG postcard. Confirm adding the island to the archipelago produces one card and increases the selected collection total by one.
 - As player B in the same installation, confirm the contributed replay is locked before a win. Solve the same daily challenge with a different sequence and inspect A’s contribution. Use authorized accounts and publish only contributions those account holders choose to share.
 - Check 3D selection at both detail settings, field map keyboard use, reduced motion, real WebGL fallback, the native sharing path, and the 2D goal order at a narrow width. Test a failed or stalled save and verify retry preserves the pending move. Record browser/device and observed performance.
+- Reopen a signed-in game after midnight UTC to confirm the date and streak. Check the spoiler-free share text for exact tile coordinates or the action sequence. Confirm the replay remains hidden until the viewer solves that date.
 - Confirm the app listing, subreddit and playable permalink remain accessible on the intended version. Add the three verified URLs to the README and Devpost entry.
 
 ## Finalize the materials
