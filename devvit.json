@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "pocket-planet",
+  "name": "pocketplanet-rs",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
