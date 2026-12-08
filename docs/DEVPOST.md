@@ -59,12 +59,12 @@ Reddit Devvit Web and Redis, TypeScript, React, Three.js, React Three Fiber, Hon
 
 ## Submission inventory
 
-| Field          | Status                                                                                                                                               |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App listing    | Pending the first verified upload                                                                                                                    |
-| Test subreddit | Pending the authorized installation and judge access check                                                                                           |
-| Playable post  | Pending creation and verification in the test subreddit                                                                                              |
-| Public source  | GitHub remote configured. Confirm public visibility before including it. [Pocket Planet on GitHub](https://github.com/Rohan-Saxena644/Pocket-Planet) |
-| Optional video | Pending footage, verified export, and authorized upload                                                                                              |
+| Field          | Status                                                                                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App listing    | Uploaded as `pocketplanet-rs@0.0.1`. Confirm judge access. [Pocket Planet on Reddit for Developers](https://developers.reddit.com/apps/pocketplanet-rs)                     |
+| Test subreddit | Private test community with Devvit Admin Helper 0.0.6 installed. [r/PocketPlanetRStest](https://www.reddit.com/r/PocketPlanetRStest/)                                       |
+| Playable post  | Opened by the owner in desktop Firefox. [Pocket Planet Interactive Post](https://www.reddit.com/r/PocketPlanetRStest/comments/1yfau7p/pocket_planet_restore_todays_island/) |
+| Public source  | Public repository confirmed in GitHub. [Pocket Planet on GitHub](https://github.com/Rohan-Saxena644/Pocket-Planet)                                                          |
+| Optional video | 55-second silent 1080p demo from live Reddit footage, linked in the Devpost submission.                                                                                     |
 
-Copy the text above into Devpost after confirming the exact links. Use the [release checklist](RELEASE.md) to collect them.
+The owner confirmed that the Devpost entry was submitted. See the [release checklist](RELEASE.md) for availability checks during judging.

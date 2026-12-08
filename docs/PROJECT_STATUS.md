@@ -1,6 +1,6 @@
 # Project status
 
-**Phase 7 release candidate ready for live verification.** Freeze feature work. The production build, Reddit installation, and official judging links remain unverified in this workspace.
+**Phase 7 release candidate uploaded as `pocketplanet-rs@0.0.1`.** Feature work is frozen. The app was installed in a manually created private test community. The owner opened the Reddit post and showed the 3D island in desktop Firefox. The owner’s installation listing confirms both Pocket Planet 0.0.1 and Devvit Admin Helper 0.0.6 in the private test community. The owner confirmed submission on Devpost. Public access to the Reddit post and persistence across reopening were not independently verified. [App listing](https://developers.reddit.com/apps/pocketplanet-rs) · [Test subreddit](https://www.reddit.com/r/PocketPlanetRStest/) · [Playable post](https://www.reddit.com/r/PocketPlanetRStest/comments/1yfau7p/pocket_planet_restore_todays_island/)
 
 ## Delivered
 
@@ -15,10 +15,11 @@
 
 - Lint, formatting, scoped TypeScript for the tests and validator, and **46 tests** passed using cached tooling. The puzzle validator checked all **15** islands.
 - Local Firefox ran the 2D game at 390px and 1160px with an in-memory service adapter. It checked first-move feedback, mobile goal order, keyboard navigation, standalone SVG generation, totals from test contributions, spoiler access, and a simulated UTC rollover that preserved practice progress. The 390px check also passed with reduced motion enabled.
-- `npm install` failed with `ENOTFOUND registry.npmjs.org`. The full SDK type check and production build stopped at missing dependencies, and `npm run dev` could not find the Devvit CLI. The lockfile, live Redis, Reddit webview, Three.js rendering, physical-device performance and judge access still need a live check.
-- The 59-second demo export script passed its shell contract using test doubles. The real export, YouTube thumbnail and Devpost gallery still need live Reddit footage, FFmpeg, and a playback check.
+- The owner’s terminal installed dependencies, passed lint, formatting, both TypeScript checks, all 46 tests, the 15-puzzle validator and the production build, then pushed the lockfile as `ed4cbd1`. Vite reported a chunk-size warning. The owner’s desktop Firefox screenshot confirms the expanded Reddit webview and initial Three.js render. Live Redis writes, touch on a physical device, and judge access still need a live check.
+- The owner’s desktop screenshot shows a verified Honey Crossing daily win in three of five moves, two pollinator meadows, and a one-day streak. The owner’s December 8 UTC recordings also show Fern Switchback, its verified restoration, and the real contributed island in the subreddit archipelago. Reopen the post to confirm persistence.
+- The owner’s two live Reddit recordings were cut into a 55-second 1920 × 1080 WebM with burned-in English subtitles and no audio track. GStreamer discovered and decoded the full export. The video, thumbnail, and two screenshots are in the local ignored directory `demo/output/`. The owner uploaded the demo to YouTube and added the link to the Devpost submission. Signed-out playback was not independently verified.
 - Phase 6 is recoverable at `ebde767` via the Phase 6 bundle. Workspace Git metadata is read-only in this session.
 
-## Joint playtest
+## Release handoff
 
-Use the [deployment checklist](RELEASE.md) for the final build, private upload and pinned installation. Verify two signed-in accounts, touch and keyboard input, actual Redis behavior, native sharing, fallback, and the final app listing, subreddit and playable post links. Record the optional demo after the verification run.
+Keep the installed release and playable post available through judging. If the subreddit becomes public, verify the post from a signed-out browser. The [release checklist](RELEASE.md) records the remaining independent-account and device checks.
